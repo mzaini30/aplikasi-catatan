@@ -1460,6 +1460,39 @@ a:focus-visible,
   gap: 8px;
 }
 
+.sidebar-footer-ai {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+}
+
+.sidebar-footer-ai #copyAiPromptBtn {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.sidebar-footer-ai #copyAiPromptBtn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent-soft-text);
+}
+
+.prompt-preview-box {
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 12px 14px;
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.55;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 48vh;
+  overflow-y: auto;
+  margin: 0 0 14px;
+  color: var(--text);
+}
+
 .tiddler-toc {
   margin: 0 24px 10px;
   padding: 8px 12px;
@@ -1925,6 +1958,10 @@ mark.search-hit {
     <div class="sidebar-list-wrap" id="sidebarListWrap"></div>
 
     <div class="sidebar-footer">
+      <div class="sidebar-footer-ai">
+        <button type="button" id="copyAiPromptBtn" title="Salin prompt untuk ditempel ke Terminal / Agen AI di folder proyek lain">Salin Prompt AI</button>
+        <button type="button" id="previewAiPromptBtn" title="Lihat isi prompt agen AI">Lihat</button>
+      </div>
       <div class="sidebar-footer-row">
         <button type="button" id="backupZipBtn" title="Unduh seluruh catatan dan gambar dalam satu berkas .zip">Backup .zip</button>
         <button type="button" id="trashBtn" title="Lihat dan pulihkan catatan yang dihapus">Sampah</button>
@@ -1988,6 +2025,7 @@ mark.search-hit {
     loading: true,
     error: '',
     serverPort: null,
+    notesFolder: '',
     shutdownDone: false,
     lastSignature: '',
     trashCount: 0,
@@ -2027,6 +2065,8 @@ mark.search-hit {
     refreshBtn: document.getElementById('refreshBtn'),
     cmdPaletteBtn: document.getElementById('cmdPaletteBtn'),
     shortcutsBtn: document.getElementById('shortcutsBtn'),
+    copyAiPromptBtn: document.getElementById('copyAiPromptBtn'),
+    previewAiPromptBtn: document.getElementById('previewAiPromptBtn'),
     backupZipBtn: document.getElementById('backupZipBtn'),
     trashBtn: document.getElementById('trashBtn'),
     copySupportBtn: document.getElementById('copySupportBtn'),
@@ -2102,6 +2142,69 @@ mark.search-hit {
 
   function updateViewModeButton() {
     el.viewModeBtn.textContent = state.viewMode === 'river' ? 'Mode: Aliran' : 'Mode: Tunggal';
+  }
+
+  function copyTextToClipboard(text, onDone) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(onDone).catch(function () {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        ta.remove();
+        onDone();
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      onDone();
+    }
+  }
+
+  function buildAiTerminalPrompt() {
+    var folder = state.notesFolder || 'Catatan';
+    var sep = folder.indexOf('\\') !== -1 ? '\\' : '/';
+    var agentsPath = folder.replace(/[\\/]+$/, '') + sep + 'AGENTS.md';
+    return (
+      'Untuk seluruh catatan pengembangan proyek ini (termasuk PRD.md, spesifikasi, rencana arsitektur, catatan progres, daftar tugas, ide, dan dokumentasi kerja lainnya), gunakan folder Pustaka Catatan berikut sebagai lokasi rujukan dan penyimpanan catatan:\n\n' +
+      'Lokasi folder Catatan: ' + folder + '\n\n' +
+      'Aturan wajib:\n' +
+      '1. Baca terlebih dahulu berkas `' + agentsPath + '` sebelum membaca, membuat, atau mengubah catatan apa pun agar format YAML frontmatter, penamaan berkas, tautan `[[wiki-link]]`, gambar `assets/`, dan tempat sampah `.trash/` sesuai dengan aturan aplikasi Pustaka Catatan.\n' +
+      '2. Bila perlu membaca PRD, rencana, atau catatan pengembangan proyek ini, cari dan baca dari `' + folder + '`.\n' +
+      '3. Setiap kali membuat atau memperbarui catatan pengembangan proyek, simpan sebagai berkas `.md` di `' + folder + '` dengan tag proyek yang relevan (jangan menumpuk berkas catatan terpisah di folder proyek kerja ini kecuali memang diminta khusus seperti `README.md` repositori).'
+    );
+  }
+
+  function copyAiTerminalPrompt() {
+    var promptText = buildAiTerminalPrompt();
+    copyTextToClipboard(promptText, function () {
+      showToast('Prompt AI disalin (merujuk ke ' + (state.notesFolder || 'folder Catatan') + ')');
+    });
+  }
+
+  function showAiPromptModal() {
+    var promptText = buildAiTerminalPrompt();
+    openModal(
+      'Prompt untuk Terminal / Agen AI',
+      '<p>Tempel prompt ini ke Terminal saat kamu membuka agen AI di folder proyek lain agar semua catatan (seperti <code>PRD.md</code> dan catatan pengembangan) merujuk ke folder Catatan aplikasi ini:</p>' +
+      '<pre class="prompt-preview-box">' + escapeHtml(promptText) + '</pre>',
+      [
+        { label: 'Tutup', cls: 'btn-secondary', onClick: closeModal },
+        {
+          label: 'Salin Prompt',
+          cls: 'btn-primary',
+          onClick: function () {
+            copyAiTerminalPrompt();
+            closeModal();
+          }
+        }
+      ]
+    );
   }
 
   /* Word Count, Draft Auto-Save, Search Parser & Highlight Helpers */
@@ -3304,6 +3407,9 @@ mark.search-hit {
       if (health && health.port) {
         state.serverPort = health.port;
         el.portBadge.textContent = 'Port ' + health.port;
+      }
+      if (health && health.folder) {
+        state.notesFolder = health.folder;
       }
       if (health && health.signature) {
         state.lastSignature = health.signature;
@@ -4831,6 +4937,8 @@ mark.search-hit {
       { label: 'Ganti Mode Tampilan (' + (state.viewMode === 'river' ? 'ke Tunggal' : 'ke Aliran') + ')', sub: 'Tampilan', kind: 'Perintah', run: function () { el.viewModeBtn.click(); } },
       { label: 'Ganti Tema (' + (state.theme === 'dark' ? 'Terang' : 'Gelap') + ')', sub: 'Tema', kind: 'Perintah', run: function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark'); } },
       { label: 'Muat Ulang Folder Catatan', sub: 'Sinkronisasi', kind: 'Perintah', run: function () { loadNotes(false).then(function () { showToast('Folder Catatan dimuat ulang'); }); } },
+      { label: 'Salin Prompt Agen AI (untuk Terminal)', sub: 'AGENTS.md', kind: 'Perintah', run: function () { copyAiTerminalPrompt(); } },
+      { label: 'Lihat Prompt Agen AI', sub: 'Pratinjau', kind: 'Perintah', run: function () { showAiPromptModal(); } },
       { label: 'Unduh Backup .zip', sub: 'Ekspor', kind: 'Perintah', run: function () { window.location.href = '/api/export/zip'; } },
       { label: 'Buka Tempat Sampah' + (state.trashCount > 0 ? ' (' + state.trashCount + ')' : ''), sub: '.trash', kind: 'Perintah', run: function () { openTrashView(); } },
       { label: 'Buka Folder Catatan di Explorer', sub: 'Windows', kind: 'Perintah', run: function () { api('POST', '/api/open-folder'); } },
@@ -4947,6 +5055,8 @@ mark.search-hit {
     });
   });
   el.cmdPaletteBtn.addEventListener('click', openCommandPalette);
+  el.copyAiPromptBtn.addEventListener('click', copyAiTerminalPrompt);
+  el.previewAiPromptBtn.addEventListener('click', showAiPromptModal);
   el.backupZipBtn.addEventListener('click', function () {
     window.location.href = '/api/export/zip';
     showToast('Mengunduh backup .zip...');
