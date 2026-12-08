@@ -1440,6 +1440,370 @@ a:focus-visible,
     background: rgba(20, 17, 14, 0.45);
   }
 }
+
+/* Upgraded Feature Styles */
+.sidebar-secondary-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.sidebar-secondary-actions button {
+  justify-content: center;
+  font-size: 12.5px;
+  padding: 6px 8px;
+}
+
+.sidebar-footer-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.tiddler-toc {
+  margin: 0 24px 10px;
+  padding: 8px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.tiddler-toc summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.tiddler-toc-list {
+  list-style: none;
+  margin: 8px 0 2px;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tiddler-toc-link {
+  background: none;
+  border: none;
+  padding: 2px 4px;
+  color: var(--text);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 4px;
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.tiddler-toc-link:hover {
+  background: var(--surface-hover);
+  color: var(--accent);
+}
+
+.tiddler-toc-link.lvl-2 { padding-left: 14px; }
+.tiddler-toc-link.lvl-3 { padding-left: 26px; font-size: 12.5px; color: var(--text-muted); }
+
+.tiddler-body img.note-img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  margin: 12px 0;
+  cursor: zoom-in;
+  background: var(--surface-2);
+}
+
+.editor-textarea-wrap.is-dragover .editor-textarea {
+  border-color: var(--accent);
+  border-style: dashed;
+  background: var(--accent-soft);
+}
+
+.editor-stats {
+  font-size: 12px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.editor-draft-badge {
+  font-size: 11.5px;
+  color: var(--accent-soft-text);
+  background: var(--accent-soft);
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+
+.draft-recovery-bar {
+  margin: 0 24px 12px;
+  padding: 10px 12px;
+  border-radius: 7px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  color: var(--accent-soft-text);
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.draft-recovery-actions {
+  display: flex;
+  gap: 6px;
+}
+
+mark.search-hit {
+  background: var(--mark-bg);
+  color: var(--text);
+  padding: 0 2px;
+  border-radius: 3px;
+}
+
+.trash-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 9px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.trash-item-title {
+  font-weight: 600;
+  font-size: 13.5px;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.trash-item-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.trash-item-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.template-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 52vh;
+  overflow-y: auto;
+  margin-bottom: 14px;
+}
+
+.template-item {
+  width: 100%;
+  text-align: left;
+  justify-content: space-between;
+  padding: 10px 12px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  align-items: center;
+  gap: 10px;
+}
+
+.template-item:hover {
+  border-color: var(--accent);
+  background: var(--surface-hover);
+}
+
+.template-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.template-item-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.template-item-desc {
+  font-size: 12px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Command Palette (Ctrl+P) */
+.cmd-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: rgba(20, 17, 14, 0.55);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 10vh 16px 16px;
+}
+
+.cmd-overlay[hidden] {
+  display: none;
+}
+
+.cmd-box {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: var(--shadow-pop);
+  width: 100%;
+  max-width: 540px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.cmd-input {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 14px 16px;
+  font-size: 15px;
+  outline: none;
+}
+
+.cmd-list {
+  max-height: 54vh;
+  overflow-y: auto;
+  padding: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cmd-item {
+  width: 100%;
+  justify-content: space-between;
+  text-align: left;
+  padding: 9px 12px;
+  border-radius: 6px;
+  font-size: 13.5px;
+  color: var(--text);
+  gap: 10px;
+}
+
+.cmd-item:hover,
+.cmd-item.is-selected {
+  background: var(--accent-soft);
+  color: var(--accent-soft-text);
+}
+
+.cmd-item-sub {
+  font-size: 11.5px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.cmd-footer {
+  padding: 8px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--surface-2);
+  font-size: 11.5px;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+/* Image Lightbox */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(15, 13, 11, 0.86);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  cursor: zoom-out;
+}
+
+.lightbox-overlay[hidden] {
+  display: none;
+}
+
+.lightbox-overlay img {
+  max-width: 94vw;
+  max-height: 90vh;
+  border-radius: 8px;
+  box-shadow: var(--shadow-pop);
+}
+
+/* Clean Print / PDF Mode */
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .mobile-bar,
+  .sidebar,
+  .sidebar-backdrop,
+  .river-topbar,
+  .error-banner,
+  .graph-panel,
+  .tiddler-actions,
+  .tiddler-connections,
+  .tiddler-toc,
+  .draft-recovery-bar,
+  .modal-overlay,
+  .cmd-overlay,
+  .lightbox-overlay,
+  .toast {
+    display: none !important;
+  }
+  .app-shell,
+  .workspace,
+  .workspace-inner {
+    display: block !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  .tiddler-card {
+    box-shadow: none !important;
+    border: none !important;
+    background: #ffffff !important;
+    page-break-after: always;
+  }
+  .tiddler-card:last-child {
+    page-break-after: auto;
+  }
+  body.is-printing-single .tiddler-card:not(.is-printing-target) {
+    display: none !important;
+  }
+  .tiddler-header,
+  .tiddler-tags,
+  .tiddler-body {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .wikilink {
+    color: #111111 !important;
+    text-decoration: none !important;
+    border-bottom: none !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -1465,6 +1829,8 @@ a:focus-visible,
         <div class="river-controls">
           <button type="button" class="btn-secondary btn-sm" id="viewModeBtn" title="Ganti antara Aliran Catatan (banyak kartu) atau Fokus Tunggal">Mode: Aliran</button>
           <button type="button" class="btn-secondary btn-sm" id="toggleGraphBtn">Peta Hubungan</button>
+          <button type="button" class="btn-ghost btn-sm" id="refreshBtn" title="Muat ulang catatan dari folder Catatan">Muat Ulang</button>
+          <button type="button" class="btn-ghost btn-sm" id="cmdPaletteBtn" title="Buka Command Palette (Ctrl+P)">Perintah</button>
           <button type="button" class="btn-ghost btn-sm" id="shortcutsBtn" title="Pintasan keyboard">Pintasan</button>
         </div>
       </div>
@@ -1521,9 +1887,13 @@ a:focus-visible,
         <button type="button" class="btn-primary" id="newNoteBtn">+ Catatan Baru</button>
         <button type="button" class="btn-secondary" id="themeToggleBtn" title="Ganti tema terang atau gelap">Gelap</button>
       </div>
+      <div class="sidebar-secondary-actions">
+        <button type="button" class="btn-secondary" id="dailyNoteBtn" title="Buka atau buat catatan hari ini (Alt+D)">Catatan Harian</button>
+        <button type="button" class="btn-secondary" id="templateBtn" title="Buat catatan dari template (#template)">Template</button>
+      </div>
       <div class="search-box">
         <label for="searchInput" class="sr-only">Cari catatan</label>
-        <input type="search" id="searchInput" class="search-input" placeholder="Cari judul, isi, atau tag... (Ctrl+K)" autocomplete="off">
+        <input type="search" id="searchInput" class="search-input" placeholder="Cari... / tag:ide (Ctrl+K)" autocomplete="off">
         <button type="button" class="search-clear" id="searchClearBtn" hidden aria-label="Bersihkan pencarian">x</button>
       </div>
     </div>
@@ -1539,6 +1909,10 @@ a:focus-visible,
     <div class="sidebar-list-wrap" id="sidebarListWrap"></div>
 
     <div class="sidebar-footer">
+      <div class="sidebar-footer-row">
+        <button type="button" id="backupZipBtn" title="Unduh seluruh catatan dan gambar dalam satu berkas .zip">Backup .zip</button>
+        <button type="button" id="trashBtn" title="Lihat dan pulihkan catatan yang dihapus">Sampah</button>
+      </div>
       <div class="support-box">
         <div class="support-info">
           <span class="support-label">Dukung developer (GoPay / DANA)</span>
@@ -1557,6 +1931,21 @@ a:focus-visible,
     <div id="modalBody"></div>
     <div class="modal-actions" id="modalActions"></div>
   </div>
+</div>
+
+<div class="cmd-overlay" id="cmdOverlay" hidden role="dialog" aria-modal="true" aria-label="Command Palette">
+  <div class="cmd-box">
+    <input type="text" id="cmdInput" class="cmd-input" placeholder="Cari catatan atau ketik perintah... (mis. harian, template, peta, tema)" autocomplete="off">
+    <div class="cmd-list" id="cmdList"></div>
+    <div class="cmd-footer">
+      <span>↑↓ pilih · Enter buka · Esc tutup</span>
+      <span>Ctrl+P</span>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox-overlay" id="lightboxOverlay" hidden>
+  <img id="lightboxImg" src="" alt="Pratinjau gambar">
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1584,6 +1973,10 @@ a:focus-visible,
     error: '',
     serverPort: null,
     shutdownDone: false,
+    lastSignature: '',
+    trashCount: 0,
+    trashItems: [],
+    isSaving: false,
     graphIndex: {
       outgoing: {},
       backlinks: {},
@@ -1606,6 +1999,8 @@ a:focus-visible,
     searchInput: document.getElementById('searchInput'),
     searchClearBtn: document.getElementById('searchClearBtn'),
     newNoteBtn: document.getElementById('newNoteBtn'),
+    dailyNoteBtn: document.getElementById('dailyNoteBtn'),
+    templateBtn: document.getElementById('templateBtn'),
     mobileNewBtn: document.getElementById('mobileNewBtn'),
     mobileGraphBtn: document.getElementById('mobileGraphBtn'),
     mobileMenuBtn: document.getElementById('mobileMenuBtn'),
@@ -1613,7 +2008,11 @@ a:focus-visible,
     viewModeBtn: document.getElementById('viewModeBtn'),
     toggleGraphBtn: document.getElementById('toggleGraphBtn'),
     closeGraphBtn: document.getElementById('closeGraphBtn'),
+    refreshBtn: document.getElementById('refreshBtn'),
+    cmdPaletteBtn: document.getElementById('cmdPaletteBtn'),
     shortcutsBtn: document.getElementById('shortcutsBtn'),
+    backupZipBtn: document.getElementById('backupZipBtn'),
+    trashBtn: document.getElementById('trashBtn'),
     copySupportBtn: document.getElementById('copySupportBtn'),
     shutdownBtn: document.getElementById('shutdownBtn'),
     portBadge: document.getElementById('portBadge'),
@@ -1621,6 +2020,11 @@ a:focus-visible,
     modalTitle: document.getElementById('modalTitle'),
     modalBody: document.getElementById('modalBody'),
     modalActions: document.getElementById('modalActions'),
+    cmdOverlay: document.getElementById('cmdOverlay'),
+    cmdInput: document.getElementById('cmdInput'),
+    cmdList: document.getElementById('cmdList'),
+    lightboxOverlay: document.getElementById('lightboxOverlay'),
+    lightboxImg: document.getElementById('lightboxImg'),
     toast: document.getElementById('toast'),
     graphCanvas: document.getElementById('graphCanvas'),
     graphShowMissing: document.getElementById('graphShowMissing'),
@@ -1682,6 +2086,227 @@ a:focus-visible,
 
   function updateViewModeButton() {
     el.viewModeBtn.textContent = state.viewMode === 'river' ? 'Mode: Aliran' : 'Mode: Tunggal';
+  }
+
+  /* Word Count, Draft Auto-Save, Search Parser & Highlight Helpers */
+  function countTextStats(text) {
+    var clean = String(text || '').trim();
+    var chars = String(text || '').length;
+    var words = clean ? clean.split(/\s+/).filter(Boolean).length : 0;
+    var readMin = Math.max(1, Math.ceil(words / 200));
+    return { words: words, chars: chars, readMin: readMin };
+  }
+
+  function draftStorageKey(noteId) {
+    return 'pustaka_draft_' + noteId;
+  }
+
+  var draftSaveTimers = {};
+  function scheduleDraftAutoSave(noteId, draft, statusEl) {
+    if (draftSaveTimers[noteId]) clearTimeout(draftSaveTimers[noteId]);
+    draftSaveTimers[noteId] = setTimeout(function () {
+      try {
+        var payload = {
+          title: draft.title,
+          body: draft.body,
+          tags: (draft.tags || []).slice(),
+          pinned: !!draft.pinned,
+          savedAt: new Date().toISOString()
+        };
+        localStorage.setItem(draftStorageKey(noteId), JSON.stringify(payload));
+        if (statusEl) {
+          var t = new Date();
+          var hh = String(t.getHours()).padStart(2, '0');
+          var mm = String(t.getMinutes()).padStart(2, '0');
+          statusEl.textContent = 'Draf otomatis ' + hh + ':' + mm;
+          statusEl.hidden = false;
+        }
+      } catch (e) {}
+    }, 450);
+  }
+
+  function loadSavedDraft(noteId) {
+    try {
+      var raw = localStorage.getItem(draftStorageKey(noteId));
+      if (!raw) return null;
+      return JSON.parse(raw);
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function clearSavedDraft(noteId) {
+    if (draftSaveTimers[noteId]) {
+      clearTimeout(draftSaveTimers[noteId]);
+      delete draftSaveTimers[noteId];
+    }
+    try {
+      localStorage.removeItem(draftStorageKey(noteId));
+    } catch (e) {}
+  }
+
+  function hasMeaningfulSavedDraft(note) {
+    var saved = loadSavedDraft(note.id);
+    if (!saved) return null;
+    var sameTitle = (saved.title || '') === (note.title || '');
+    var sameBody = (saved.body || '') === (note.body || '');
+    var sameTags = JSON.stringify(saved.tags || []) === JSON.stringify(note.tags || []);
+    if (sameTitle && sameBody && sameTags) {
+      clearSavedDraft(note.id);
+      return null;
+    }
+    return saved;
+  }
+
+  function parseSearchQuery(raw) {
+    var tokens = String(raw || '').trim().split(/\s+/).filter(Boolean);
+    var tagFilters = [];
+    var textTerms = [];
+    tokens.forEach(function (tok) {
+      var lower = tok.toLowerCase();
+      if (lower.indexOf('tag:') === 0 && lower.length > 4) {
+        tagFilters.push(lower.slice(4));
+      } else if (lower.indexOf('#') === 0 && lower.length > 1) {
+        tagFilters.push(lower.slice(1));
+      } else {
+        textTerms.push(lower);
+      }
+    });
+    return { tagFilters: tagFilters, textTerms: textTerms, hasQuery: tokens.length > 0 };
+  }
+
+  function noteMatchesSearch(note, parsed) {
+    var noteTagsLower = (note.tags || []).map(function (t) { return t.toLowerCase(); });
+    for (var i = 0; i < parsed.tagFilters.length; i++) {
+      var tf = parsed.tagFilters[i];
+      var foundTag = noteTagsLower.some(function (nt) { return nt.indexOf(tf) !== -1; });
+      if (!foundTag) return false;
+    }
+    var haystack = (note.title + '\n' + (note.body || '') + '\n' + noteTagsLower.join(' ')).toLowerCase();
+    for (var j = 0; j < parsed.textTerms.length; j++) {
+      if (haystack.indexOf(parsed.textTerms[j]) === -1) return false;
+    }
+    return true;
+  }
+
+  function buildSearchSnippet(note, terms) {
+    if (!terms || terms.length === 0) return '';
+    var body = String(note.body || '').replace(/\r\n/g, '\n');
+    var lower = body.toLowerCase();
+    var idx = -1;
+    for (var i = 0; i < terms.length; i++) {
+      idx = lower.indexOf(terms[i]);
+      if (idx !== -1) break;
+    }
+    if (idx === -1) return '';
+    var start = Math.max(0, idx - 32);
+    var end = Math.min(body.length, idx + 84);
+    var chunk = body.slice(start, end).replace(/\s+/g, ' ').trim();
+    return (start > 0 ? '...' : '') + chunk + (end < body.length ? '...' : '');
+  }
+
+  function highlightSearchHits(rootEl, terms) {
+    if (!rootEl || !terms || terms.length === 0) return;
+    var escaped = terms
+      .filter(function (t) { return t.length >= 2; })
+      .map(function (t) { return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); });
+    if (escaped.length === 0) return;
+    var re = new RegExp('(' + escaped.join('|') + ')', 'gi');
+    var walker = document.createTreeWalker(rootEl, NodeFilter.SHOW_TEXT, null, false);
+    var nodes = [];
+    var cur;
+    while ((cur = walker.nextNode())) {
+      if (!cur.nodeValue || !cur.parentElement) continue;
+      var tag = cur.parentElement.tagName;
+      if (tag === 'CODE' || tag === 'PRE' || tag === 'SCRIPT' || tag === 'STYLE' || tag === 'MARK' || tag === 'BUTTON') continue;
+      if (re.test(cur.nodeValue)) {
+        re.lastIndex = 0;
+        nodes.push(cur);
+      }
+    }
+    nodes.forEach(function (textNode) {
+      var val = textNode.nodeValue;
+      var frag = document.createDocumentFragment();
+      var last = 0;
+      val.replace(re, function (match, _p1, offset) {
+        if (offset > last) frag.appendChild(document.createTextNode(val.slice(last, offset)));
+        var mk = document.createElement('mark');
+        mk.className = 'search-hit';
+        mk.textContent = match;
+        frag.appendChild(mk);
+        last = offset + match.length;
+      });
+      if (last < val.length) frag.appendChild(document.createTextNode(val.slice(last)));
+      if (textNode.parentNode) textNode.parentNode.replaceChild(frag, textNode);
+    });
+  }
+
+  function openLightbox(src, alt) {
+    el.lightboxImg.src = src;
+    el.lightboxImg.alt = alt || 'Gambar catatan';
+    el.lightboxOverlay.hidden = false;
+  }
+
+  function closeLightbox() {
+    el.lightboxOverlay.hidden = true;
+    el.lightboxImg.src = '';
+  }
+
+  function formatTodayIsoDate() {
+    var d = new Date();
+    var yyyy = d.getFullYear();
+    var mm = String(d.getMonth() + 1).padStart(2, '0');
+    var dd = String(d.getDate()).padStart(2, '0');
+    return yyyy + '-' + mm + '-' + dd;
+  }
+
+  function formatNowTime() {
+    var d = new Date();
+    return String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+  }
+
+  function expandTemplateVars(text) {
+    return String(text || '')
+      .replace(/\{\{\s*tanggal\s*\}\}/gi, formatTodayIsoDate())
+      .replace(/\{\{\s*waktu\s*\}\}/gi, formatNowTime());
+  }
+
+  function uploadImageFile(file) {
+    return new Promise(function (resolve, reject) {
+      if (!file) return reject(new Error('Berkas gambar tidak tersedia.'));
+      if (file.size > 10 * 1024 * 1024) {
+        return reject(new Error('Ukuran gambar melebihi batas 10 MB.'));
+      }
+      var reader = new FileReader();
+      reader.onload = async function () {
+        try {
+          var res = await api('POST', '/api/assets', {
+            filename: file.name || 'gambar.png',
+            data: reader.result
+          });
+          resolve(res);
+        } catch (err) {
+          reject(err);
+        }
+      };
+      reader.onerror = function () { reject(new Error('Gagal membaca berkas gambar.')); };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function printSingleNote(noteId) {
+    var card = document.querySelector('[data-tiddler-id="' + CSS.escape(noteId) + '"]');
+    if (!card) return;
+    document.body.classList.add('is-printing-single');
+    card.classList.add('is-printing-target');
+    var cleanup = function () {
+      document.body.classList.remove('is-printing-single');
+      card.classList.remove('is-printing-target');
+      window.removeEventListener('afterprint', cleanup);
+    };
+    window.addEventListener('afterprint', cleanup);
+    window.print();
+    setTimeout(cleanup, 1200);
   }
 
   /* API Helper */
@@ -1831,6 +2456,18 @@ a:focus-visible,
       return '<button type="button" class="wikilink is-missing" data-wiki-target="' + escapeHtml(target) + '" title="Catatan belum ada. Klik untuk membuat">' + escapeHtml(label) + '</button>';
     });
 
+    // Markdown Images ![alt](url)
+    s = s.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, function (_, alt, rawUrl) {
+      var cleanUrl = rawUrl.trim();
+      if (/^assets\/[^/\\]+$/i.test(cleanUrl)) {
+        cleanUrl = '/' + cleanUrl;
+      }
+      if (/^(\/assets\/|https?:\/\/)/i.test(cleanUrl)) {
+        return '<img class="note-img" src="' + escapeHtml(cleanUrl) + '" alt="' + escapeHtml(alt || 'Gambar') + '" loading="lazy">';
+      }
+      return escapeHtml('![' + alt + '](' + rawUrl + ')');
+    });
+
     // External markdown links [text](url)
     s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+|mailto:[^\s)]+)\)/g, function (_, text, url) {
       return '<a class="ext-link" href="' + escapeHtml(url) + '" target="_blank" rel="noopener noreferrer">' + text + '</a>';
@@ -1849,7 +2486,7 @@ a:focus-visible,
     return s;
   }
 
-  function renderMarkdown(md, noteId, depth, visitedSet) {
+  function renderMarkdown(md, noteId, depth, visitedSet, tocCollector) {
     depth = depth || 0;
     visitedSet = visitedSet || {};
     if (!md || !md.trim()) {
@@ -1860,6 +2497,7 @@ a:focus-visible,
     var html = [];
     var i = 0;
     var taskCounter = 0;
+    var headingIdx = 0;
 
     while (i < lines.length) {
       var line = lines[i];
@@ -1920,7 +2558,14 @@ a:focus-visible,
       var hMatch = line.match(/^(#{1,6})\s+(.+)$/);
       if (hMatch) {
         var lvl = hMatch[1].length;
-        html.push('<h' + lvl + '>' + renderInline(hMatch[2].trim(), noteId, depth, visitedSet) + '</h' + lvl + '>');
+        var hText = hMatch[2].trim();
+        var hIdAttr = '';
+        if (depth === 0 && lvl <= 3 && tocCollector) {
+          var hid = 'toc-' + String(noteId || 'n').replace(/[^a-zA-Z0-9_-]/g, '_') + '-' + (headingIdx++);
+          hIdAttr = ' id="' + hid + '"';
+          tocCollector.push({ level: lvl, text: hText.replace(/[*_`~]/g, ''), id: hid });
+        }
+        html.push('<h' + lvl + hIdAttr + '>' + renderInline(hText, noteId, depth, visitedSet) + '</h' + lvl + '>');
         i++;
         continue;
       }
@@ -2093,8 +2738,9 @@ a:focus-visible,
     }
   }
 
-  async function createNewNote() {
-    var baseTitle = 'Catatan Baru';
+  async function createNewNote(opts) {
+    opts = opts || {};
+    var baseTitle = opts.title || 'Catatan Baru';
     var title = baseTitle;
     var counter = 2;
     while (state.noteByTitleLower[normalizeTitleKey(title)]) {
@@ -2102,32 +2748,167 @@ a:focus-visible,
       counter++;
     }
     try {
-      var tags = state.activeTag ? [state.activeTag] : [];
+      var tags = Array.isArray(opts.tags) ? opts.tags.slice() : (state.activeTag ? [state.activeTag] : []);
       var created = await api('POST', '/api/notes', {
         title: title,
-        body: '',
+        body: opts.body || '',
         tags: tags,
-        pinned: false
+        pinned: !!opts.pinned
       });
       state.notes.unshift(created);
       rebuildIndex();
+      refreshSignatureQuietly();
       openNote(created.id, { insertAtTop: true, edit: true });
-      showToast('Catatan baru siap ditulis');
+      showToast(opts.toast || 'Catatan baru siap ditulis');
     } catch (err) {
       showError(err.message);
     }
   }
 
-  function startEdit(noteId, skipRender) {
+  async function openOrCreateDailyNote() {
+    var todayTitle = formatTodayIsoDate();
+    var existing = state.noteByTitleLower[normalizeTitleKey(todayTitle)];
+    if (existing) {
+      openNote(existing.id, { insertAtTop: true });
+      showToast('Membuka catatan harian ' + todayTitle);
+      return;
+    }
+
+    // Use user's #template titled "Harian" or "Template Harian" if available
+    var dailyTemplate = state.notes.find(function (n) {
+      var isTpl = (n.tags || []).some(function (t) { return t.toLowerCase() === 'template'; });
+      var key = normalizeTitleKey(n.title);
+      return isTpl && (key === 'harian' || key === 'template harian' || key === 'daily');
+    });
+
+    var defaultBody = dailyTemplate
+      ? expandTemplateVars(dailyTemplate.body || '')
+      : (
+        '## Fokus Hari Ini\n\n' +
+        '- [ ] Prioritas utama\n' +
+        '- [ ] \n\n' +
+        '## Catatan\n\n' +
+        '- '
+      );
+
+    await createNewNote({
+      title: todayTitle,
+      body: defaultBody,
+      tags: ['harian'],
+      toast: 'Catatan harian ' + todayTitle + ' dibuat'
+    });
+  }
+
+  var BUILTIN_TEMPLATES = [
+    {
+      name: 'Notulen Rapat',
+      desc: 'Agenda, poin diskusi, keputusan, dan tindak lanjut',
+      title: 'Rapat {{tanggal}}',
+      tags: ['rapat'],
+      body: '## Info Rapat\n\n- **Tanggal**: {{tanggal}} {{waktu}}\n- **Peserta**: \n\n## Poin Diskusi\n\n- \n\n## Tindak Lanjut\n\n- [ ] '
+    },
+    {
+      name: 'Ringkasan Buku / Artikel',
+      desc: 'Gagasan utama, kutipan penting, dan refleksi pribadi',
+      title: 'Ringkasan Buku',
+      tags: ['bacaan', 'ringkasan'],
+      body: '## Sumber\n\n- **Judul**: \n- **Penulis**: \n- **Tanggal baca**: {{tanggal}}\n\n## Gagasan Utama\n\n- \n\n## Kutipan Favorit\n\n> \n\n## Catatan & Koneksi\n\n- Terkait dengan: '
+    },
+    {
+      name: 'Rencana Proyek',
+      desc: 'Tujuan, tahapan kerja, daftar tugas, dan catatan risiko',
+      title: 'Rencana Proyek',
+      tags: ['proyek', 'tugas'],
+      body: '## Tujuan\n\nJelaskan hasil akhir yang ingin dicapai.\n\n## Daftar Tugas\n\n- [ ] Riset & persiapan\n- [ ] Eksekusi tahap 1\n- [ ] Evaluasi hasil\n\n## Referensi\n\n- '
+    }
+  ];
+
+  function showTemplateModal() {
+    var userTemplates = state.notes.filter(function (n) {
+      return (n.tags || []).some(function (t) { return t.toLowerCase() === 'template'; });
+    });
+
+    var bodyHtml = '<p>Pilih template untuk membuat catatan baru. Beri tag <code>#template</code> pada catatan mana saja agar muncul di sini.</p>' +
+      '<div class="template-list" id="templatePickerList"></div>';
+
+    openModal('Buat dari Template', bodyHtml, [
+      {
+        label: '+ Buat Template Baru',
+        cls: 'btn-secondary',
+        onClick: function () {
+          closeModal();
+          createNewNote({
+            title: 'Template Baru',
+            tags: ['template'],
+            body: '## Bagian 1\n\nTanggal: {{tanggal}}\n\n- [ ] ',
+            toast: 'Catatan template baru dibuat (#template)'
+          });
+        }
+      },
+      { label: 'Tutup', cls: 'btn-ghost', onClick: closeModal }
+    ]);
+
+    var listEl = document.getElementById('templatePickerList');
+    if (!listEl) return;
+
+    userTemplates.forEach(function (tpl) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'template-item';
+      var preview = String(tpl.body || '').replace(/\s+/g, ' ').trim().slice(0, 75);
+      btn.innerHTML =
+        '<div class="template-item-info">' +
+          '<span class="template-item-title">' + escapeHtml(tpl.title) + '</span>' +
+          '<span class="template-item-desc">' + escapeHtml(preview || 'Template kustom (#template)') + '</span>' +
+        '</div>' +
+        '<span class="note-list-badge">Kustom</span>';
+      btn.addEventListener('click', function () {
+        closeModal();
+        var nextTags = (tpl.tags || []).filter(function (t) { return t.toLowerCase() !== 'template'; });
+        createNewNote({
+          title: expandTemplateVars(tpl.title),
+          body: expandTemplateVars(tpl.body || ''),
+          tags: nextTags,
+          toast: 'Dibuat dari template "' + tpl.title + '"'
+        });
+      });
+      listEl.appendChild(btn);
+    });
+
+    BUILTIN_TEMPLATES.forEach(function (bt) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'template-item';
+      btn.innerHTML =
+        '<div class="template-item-info">' +
+          '<span class="template-item-title">' + escapeHtml(bt.name) + '</span>' +
+          '<span class="template-item-desc">' + escapeHtml(bt.desc) + '</span>' +
+        '</div>' +
+        '<span class="note-list-badge">Bawaan</span>';
+      btn.addEventListener('click', function () {
+        closeModal();
+        createNewNote({
+          title: expandTemplateVars(bt.title),
+          body: expandTemplateVars(bt.body),
+          tags: bt.tags.slice(),
+          toast: 'Dibuat dari template "' + bt.name + '"'
+        });
+      });
+      listEl.appendChild(btn);
+    });
+  }
+
+  function startEdit(noteId, skipRender, overrideDraft) {
     var note = state.noteById[noteId];
     if (!note) return;
     state.editingIds[noteId] = true;
+    var base = overrideDraft || note;
     state.editorDrafts[noteId] = {
-      title: note.title,
+      title: base.title !== undefined ? base.title : note.title,
       originalTitle: note.title,
-      body: note.body || '',
-      tags: (note.tags || []).slice(),
-      pinned: !!note.pinned,
+      body: base.body !== undefined ? base.body : (note.body || ''),
+      tags: (base.tags || note.tags || []).slice(),
+      pinned: base.pinned !== undefined ? !!base.pinned : !!note.pinned,
       renameLinks: true
     };
     if (!skipRender) {
@@ -2153,6 +2934,7 @@ a:focus-visible,
   }
 
   function cancelEdit(noteId) {
+    clearSavedDraft(noteId);
     delete state.editingIds[noteId];
     delete state.editorDrafts[noteId];
     renderAll();
@@ -2166,6 +2948,7 @@ a:focus-visible,
       showToast('Judul catatan tidak boleh kosong');
       return;
     }
+    state.isSaving = true;
     try {
       var res = await api('PUT', '/api/notes/' + encodeURIComponent(noteId), {
         title: cleanTitle,
@@ -2177,6 +2960,8 @@ a:focus-visible,
       var saved = res.note || res;
       var updatedCount = res.updatedLinks || 0;
 
+      clearSavedDraft(noteId);
+
       // Refresh full list if links in other notes were updated
       if (updatedCount > 0) {
         await loadNotes(false);
@@ -2185,6 +2970,7 @@ a:focus-visible,
         if (idx !== -1) state.notes[idx] = saved;
         else state.notes.unshift(saved);
         rebuildIndex();
+        refreshSignatureQuietly();
       }
 
       delete state.editingIds[noteId];
@@ -2197,6 +2983,8 @@ a:focus-visible,
       }
     } catch (err) {
       showError(err.message);
+    } finally {
+      state.isSaving = false;
     }
   }
 
@@ -2273,8 +3061,86 @@ a:focus-visible,
       ? '<p>Ada <strong>' + refs.length + ' catatan lain</strong> yang merujuk ke catatan ini. Tautan di catatan tersebut akan berubah menjadi tautan belum dibuat.</p>'
       : '';
     openModal(
-      'Hapus Catatan?',
-      '<p>Berkas <strong>' + escapeHtml(note.filename || (note.title + '.md')) + '</strong> di folder Catatan akan dihapus permanen.</p>' + extra,
+      'Pindahkan ke Tempat Sampah?',
+      '<p>Berkas <strong>' + escapeHtml(note.filename || (note.title + '.md')) + '</strong> akan dipindahkan ke <code>Catatan/.trash/</code> dan masih bisa dipulihkan kapan saja dari menu <strong>Sampah</strong>.</p>' + extra,
+      [
+        { label: 'Batal', cls: 'btn-secondary', onClick: closeModal },
+        {
+          label: 'Pindahkan ke Sampah',
+          cls: 'btn-danger',
+          onClick: async function () {
+            closeModal();
+            try {
+              await api('DELETE', '/api/notes/' + encodeURIComponent(noteId));
+              clearSavedDraft(noteId);
+              state.notes = state.notes.filter(function (n) { return n.id !== noteId; });
+              state.openIds = state.openIds.filter(function (id) { return id !== noteId; });
+              delete state.editingIds[noteId];
+              delete state.editorDrafts[noteId];
+              state.trashCount = (state.trashCount || 0) + 1;
+              rebuildIndex();
+              refreshSignatureQuietly();
+              renderAll();
+              showToast('Dipindahkan ke Tempat Sampah');
+            } catch (err) {
+              showError(err.message);
+            }
+          }
+        }
+      ]
+    );
+  }
+
+  async function loadTrash() {
+    try {
+      var list = await api('GET', '/api/trash');
+      state.trashItems = Array.isArray(list) ? list : [];
+      state.trashCount = state.trashItems.length;
+      updateTrashButton();
+      if (state.sidebarTab === 'trash') {
+        renderSidebar();
+      }
+    } catch (err) {
+      showError(err.message);
+    }
+  }
+
+  function updateTrashButton() {
+    if (!el.trashBtn) return;
+    el.trashBtn.textContent = state.trashCount > 0 ? ('Sampah (' + state.trashCount + ')') : 'Sampah';
+    el.trashBtn.classList.toggle('btn-toggle-active', state.sidebarTab === 'trash');
+  }
+
+  async function openTrashView() {
+    state.sidebarTab = 'trash';
+    if (state.searchQuery) {
+      state.searchQuery = '';
+      el.searchInput.value = '';
+    }
+    updateTrashButton();
+    await loadTrash();
+    renderSidebar();
+    openMobileDrawer();
+  }
+
+  async function restoreTrashItem(filename) {
+    try {
+      var restored = await api('POST', '/api/trash/restore', { filename: filename });
+      await loadNotes(false);
+      await loadTrash();
+      if (restored && restored.id) {
+        openNote(restored.id, { insertAtTop: true });
+      }
+      showToast('Catatan "' + (restored && restored.title ? restored.title : filename) + '" dipulihkan');
+    } catch (err) {
+      showError(err.message);
+    }
+  }
+
+  function confirmPermanentDeleteTrash(filename, title) {
+    openModal(
+      'Hapus Permanen?',
+      '<p>Berkas <strong>' + escapeHtml(title || filename) + '</strong> akan dihapus permanen dari <code>Catatan/.trash/</code> dan tidak bisa dikembalikan.</p>',
       [
         { label: 'Batal', cls: 'btn-secondary', onClick: closeModal },
         {
@@ -2283,14 +3149,35 @@ a:focus-visible,
           onClick: async function () {
             closeModal();
             try {
-              await api('DELETE', '/api/notes/' + encodeURIComponent(noteId));
-              state.notes = state.notes.filter(function (n) { return n.id !== noteId; });
-              state.openIds = state.openIds.filter(function (id) { return id !== noteId; });
-              delete state.editingIds[noteId];
-              delete state.editorDrafts[noteId];
-              rebuildIndex();
-              renderAll();
-              showToast('Catatan dihapus');
+              await api('DELETE', '/api/trash/' + encodeURIComponent(filename));
+              await loadTrash();
+              refreshSignatureQuietly();
+              showToast('Dihapus permanen dari sampah');
+            } catch (err) {
+              showError(err.message);
+            }
+          }
+        }
+      ]
+    );
+  }
+
+  function confirmEmptyTrash() {
+    openModal(
+      'Kosongkan Tempat Sampah?',
+      '<p>Semua <strong>' + state.trashItems.length + ' berkas</strong> di dalam <code>Catatan/.trash/</code> akan dihapus permanen.</p>',
+      [
+        { label: 'Batal', cls: 'btn-secondary', onClick: closeModal },
+        {
+          label: 'Kosongkan Sekarang',
+          cls: 'btn-danger',
+          onClick: async function () {
+            closeModal();
+            try {
+              await api('DELETE', '/api/trash');
+              await loadTrash();
+              refreshSignatureQuietly();
+              showToast('Tempat sampah dikosongkan');
             } catch (err) {
               showError(err.message);
             }
@@ -2325,14 +3212,15 @@ a:focus-visible,
   function showShortcutsModal() {
     var html =
       '<table class="shortcut-table">' +
-      '<tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td>Fokus kotak pencarian</td></tr>' +
+      '<tr><td><kbd>Ctrl</kbd> + <kbd>P</kbd></td><td>Buka Command Palette (lompat cepat & perintah)</td></tr>' +
+      '<tr><td><kbd>Ctrl</kbd> + <kbd>K</kbd></td><td>Fokus kotak pencarian (dukung <code>tag:nama</code> / <code>#tag</code>)</td></tr>' +
       '<tr><td><kbd>Alt</kbd> + <kbd>N</kbd></td><td>Buat catatan baru</td></tr>' +
+      '<tr><td><kbd>Alt</kbd> + <kbd>D</kbd></td><td>Buka / buat Catatan Harian hari ini</td></tr>' +
       '<tr><td><kbd>Ctrl</kbd> + <kbd>Enter</kbd> / <kbd>S</kbd></td><td>Simpan catatan yang sedang diedit</td></tr>' +
-      '<tr><td><kbd>Ctrl</kbd> + <kbd>B</kbd></td><td>Format tebal (<code>**teks**</code>)</td></tr>' +
-      '<tr><td><kbd>Ctrl</kbd> + <kbd>I</kbd></td><td>Format miring (<code>*teks*</code>)</td></tr>' +
-      '<tr><td><kbd>[[</kbd> atau <kbd>{{</kbd></td><td>Buka saran tautan atau sisipan catatan</td></tr>' +
-      '<tr><td><kbd>{{Nama}}</kbd></td><td>Sisipkan isi catatan lain (transklusi)</td></tr>' +
-      '<tr><td><kbd>Esc</kbd></td><td>Tutup dialog, menu, atau saran tautan</td></tr>' +
+      '<tr><td><kbd>Ctrl</kbd> + <kbd>B</kbd> / <kbd>I</kbd></td><td>Format tebal (<code>**teks**</code>) / miring (<code>*teks*</code>)</td></tr>' +
+      '<tr><td><kbd>Ctrl</kbd> + <kbd>V</kbd> gambar</td><td>Tempel atau seret gambar langsung ke editor</td></tr>' +
+      '<tr><td><kbd>[[</kbd> atau <kbd>{{</kbd></td><td>Saran tautan atau sisipan isi (transklusi)</td></tr>' +
+      '<tr><td><kbd>Esc</kbd></td><td>Tutup dialog, Command Palette, atau gambar</td></tr>' +
       '</table>';
     openModal('Pintasan & Sintaks', html, [
       { label: 'Tutup', cls: 'btn-primary', onClick: closeModal }
@@ -2350,7 +3238,46 @@ a:focus-visible,
     el.errorBanner.hidden = true;
   }
 
-  /* Load Notes from START.exe */
+  /* Load Notes & External Sync from START.exe */
+  async function refreshSignatureQuietly() {
+    try {
+      var health = await api('GET', '/api/health');
+      if (health) {
+        if (health.signature) state.lastSignature = health.signature;
+        if (typeof health.trashCount === 'number') {
+          state.trashCount = health.trashCount;
+          updateTrashButton();
+        }
+      }
+    } catch (e) {}
+  }
+
+  async function pollExternalChanges() {
+    if (state.shutdownDone || state.loading || state.isSaving || document.visibilityState === 'hidden') return;
+    try {
+      var health = await api('GET', '/api/health');
+      if (!health) return;
+      if (typeof health.trashCount === 'number' && health.trashCount !== state.trashCount) {
+        state.trashCount = health.trashCount;
+        updateTrashButton();
+      }
+      if (health.signature && state.lastSignature && health.signature !== state.lastSignature) {
+        state.lastSignature = health.signature;
+        var list = await api('GET', '/api/notes');
+        state.notes = Array.isArray(list) ? list : [];
+        rebuildIndex();
+        state.openIds = state.openIds.filter(function (id) { return !!state.noteById[id]; });
+        if (state.sidebarTab === 'trash') {
+          await loadTrash();
+        }
+        renderAll();
+        showToast('Perubahan dari folder Catatan dimuat');
+      } else if (health.signature && !state.lastSignature) {
+        state.lastSignature = health.signature;
+      }
+    } catch (e) {}
+  }
+
   async function loadNotes(autoOpenDefault) {
     if (autoOpenDefault) {
       state.loading = true;
@@ -2361,6 +3288,13 @@ a:focus-visible,
       if (health && health.port) {
         state.serverPort = health.port;
         el.portBadge.textContent = 'Port ' + health.port;
+      }
+      if (health && health.signature) {
+        state.lastSignature = health.signature;
+      }
+      if (health && typeof health.trashCount === 'number') {
+        state.trashCount = health.trashCount;
+        updateTrashButton();
       }
       var list = await api('GET', '/api/notes');
       state.notes = Array.isArray(list) ? list : [];
@@ -2447,7 +3381,7 @@ a:focus-visible,
           '<button type="button" class="btn-primary" id="emptyCreateBtn">+ Buat Catatan Pertama</button>' +
         '</div>';
       var btn = document.getElementById('emptyCreateBtn');
-      if (btn) btn.addEventListener('click', createNewNote);
+      if (btn) btn.addEventListener('click', function () { createNewNote(); });
       return;
     }
 
@@ -2461,7 +3395,7 @@ a:focus-visible,
             '<button type="button" class="btn-secondary" id="emptyOpenLatestBtn">Buka Catatan Terbaru</button>' +
           '</div>' +
         '</div>';
-      document.getElementById('emptyOpenNewBtn').addEventListener('click', createNewNote);
+      document.getElementById('emptyOpenNewBtn').addEventListener('click', function () { createNewNote(); });
       document.getElementById('emptyOpenLatestBtn').addEventListener('click', function () {
         if (state.notes[0]) openNote(state.notes[0].id);
       });
@@ -2491,6 +3425,7 @@ a:focus-visible,
     var header = document.createElement('div');
     header.className = 'tiddler-header';
 
+    var stats = countTextStats(note.body || '');
     var titleWrap = document.createElement('div');
     titleWrap.className = 'tiddler-title-wrap';
     titleWrap.innerHTML =
@@ -2498,6 +3433,7 @@ a:focus-visible,
       '<div class="tiddler-meta">' +
         (note.pinned ? '<span class="tiddler-pin-badge">Disematkan</span>' : '') +
         '<span>Diubah: ' + escapeHtml(formatDate(note.modified || note.created)) + '</span>' +
+        '<span>' + stats.words + ' kata · ~' + stats.readMin + ' mnt</span>' +
         '<span>' + escapeHtml(note.filename || '') + '</span>' +
       '</div>';
 
@@ -2521,6 +3457,13 @@ a:focus-visible,
       renderAll();
     });
 
+    var printBtn = document.createElement('button');
+    printBtn.type = 'button';
+    printBtn.className = 'btn-ghost btn-sm';
+    printBtn.textContent = 'Cetak';
+    printBtn.title = 'Cetak atau simpan catatan ini sebagai PDF';
+    printBtn.addEventListener('click', function () { printSingleNote(note.id); });
+
     var editBtn = document.createElement('button');
     editBtn.type = 'button';
     editBtn.className = 'btn-secondary btn-sm';
@@ -2542,6 +3485,7 @@ a:focus-visible,
 
     actions.appendChild(pinBtn);
     actions.appendChild(focusGraphBtn);
+    actions.appendChild(printBtn);
     actions.appendChild(editBtn);
     actions.appendChild(delBtn);
     actions.appendChild(closeBtn);
@@ -2549,6 +3493,36 @@ a:focus-visible,
     header.appendChild(titleWrap);
     header.appendChild(actions);
     frag.appendChild(header);
+
+    // Draft recovery banner if unsaved draft exists in localStorage
+    var recoveredDraft = hasMeaningfulSavedDraft(note);
+    if (recoveredDraft) {
+      var recBar = document.createElement('div');
+      recBar.className = 'draft-recovery-bar';
+      recBar.innerHTML = '<span>Draf belum tersimpan ditemukan (' + escapeHtml(formatDate(recoveredDraft.savedAt)) + ').</span>';
+      var recActions = document.createElement('div');
+      recActions.className = 'draft-recovery-actions';
+      var restoreDraftBtn = document.createElement('button');
+      restoreDraftBtn.type = 'button';
+      restoreDraftBtn.className = 'btn-primary btn-sm';
+      restoreDraftBtn.textContent = 'Pulihkan Draf';
+      restoreDraftBtn.addEventListener('click', function () {
+        startEdit(note.id, false, recoveredDraft);
+        showToast('Draf dipulihkan ke editor');
+      });
+      var discardDraftBtn = document.createElement('button');
+      discardDraftBtn.type = 'button';
+      discardDraftBtn.className = 'btn-secondary btn-sm';
+      discardDraftBtn.textContent = 'Abaikan';
+      discardDraftBtn.addEventListener('click', function () {
+        clearSavedDraft(note.id);
+        renderAll();
+      });
+      recActions.appendChild(restoreDraftBtn);
+      recActions.appendChild(discardDraftBtn);
+      recBar.appendChild(recActions);
+      frag.appendChild(recBar);
+    }
 
     if (note.tags && note.tags.length > 0) {
       var tagsDiv = document.createElement('div');
@@ -2568,13 +3542,48 @@ a:focus-visible,
       frag.appendChild(tagsDiv);
     }
 
+    var tocItems = [];
     var bodyDiv = document.createElement('div');
     bodyDiv.className = 'tiddler-body';
     var visited = {};
     visited[note.id] = true;
-    bodyDiv.innerHTML = renderMarkdown(note.body, note.id, 0, visited);
+    bodyDiv.innerHTML = renderMarkdown(note.body, note.id, 0, visited, tocItems);
+
+    if (tocItems.length >= 2) {
+      var tocDetails = document.createElement('details');
+      tocDetails.className = 'tiddler-toc';
+      tocDetails.innerHTML = '<summary>Daftar Isi (' + tocItems.length + ')</summary>';
+      var tocUl = document.createElement('ul');
+      tocUl.className = 'tiddler-toc-list';
+      tocItems.forEach(function (h) {
+        var li = document.createElement('li');
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tiddler-toc-link lvl-' + h.level;
+        btn.textContent = h.text;
+        btn.addEventListener('click', function () {
+          var targetEl = document.getElementById(h.id);
+          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+        li.appendChild(btn);
+        tocUl.appendChild(li);
+      });
+      tocDetails.appendChild(tocUl);
+      frag.appendChild(tocDetails);
+    }
+
+    // Highlight search hits inside note body if searching
+    var parsedSearch = parseSearchQuery(state.searchQuery);
+    if (parsedSearch.textTerms.length > 0) {
+      highlightSearchHits(bodyDiv, parsedSearch.textTerms);
+    }
 
     bodyDiv.addEventListener('click', function (ev) {
+      var imgEl = ev.target.closest('img.note-img');
+      if (imgEl) {
+        openLightbox(imgEl.src, imgEl.alt);
+        return;
+      }
       var linkBtn = ev.target.closest('.wikilink');
       if (linkBtn) {
         var target = linkBtn.getAttribute('data-wiki-target');
@@ -2652,6 +3661,21 @@ a:focus-visible,
     var wrap = document.createElement('div');
     wrap.className = 'editor-wrap';
 
+    var statsSpan = document.createElement('span');
+    var draftBadge = document.createElement('span');
+    draftBadge.className = 'editor-draft-badge';
+    draftBadge.hidden = true;
+
+    var refreshStats = function () {
+      var st = countTextStats(draft.body);
+      statsSpan.textContent = st.words + ' kata · ' + st.chars + ' karakter';
+    };
+    refreshStats();
+
+    var triggerAutoDraft = function () {
+      scheduleDraftAutoSave(note.id, draft, draftBadge);
+    };
+
     // Title Input
     var titleInput = document.createElement('input');
     titleInput.type = 'text';
@@ -2661,6 +3685,7 @@ a:focus-visible,
     titleInput.setAttribute('aria-label', 'Judul catatan');
     titleInput.addEventListener('input', function () {
       draft.title = titleInput.value;
+      triggerAutoDraft();
     });
     titleInput.addEventListener('keydown', function (ev) {
       if ((ev.ctrlKey || ev.metaKey) && (ev.key === 'Enter' || ev.key.toLowerCase() === 's')) {
@@ -2685,6 +3710,7 @@ a:focus-visible,
         rm.setAttribute('aria-label', 'Hapus tag ' + t);
         rm.addEventListener('click', function () {
           draft.tags.splice(i, 1);
+          triggerAutoDraft();
           renderTagChips();
         });
         chip.appendChild(rm);
@@ -2699,6 +3725,7 @@ a:focus-visible,
         var raw = tagInput.value.replace(/^#/, '').trim();
         if (raw && draft.tags.indexOf(raw) === -1) {
           draft.tags.push(raw);
+          triggerAutoDraft();
           renderTagChips();
           var nextInput = tagsRow.querySelector('.editor-tag-input');
           if (nextInput) nextInput.focus();
@@ -2757,17 +3784,48 @@ a:focus-visible,
       textarea.focus();
       var cursorPos = start + before.length + selected.length;
       textarea.setSelectionRange(start + before.length, cursorPos);
+      refreshStats();
+      triggerAutoDraft();
       updatePreview();
       checkAutocomplete();
     };
 
+    var handleImageUpload = async function (file) {
+      if (!file || !file.type || file.type.indexOf('image/') !== 0) {
+        showToast('Hanya berkas gambar yang didukung');
+        return;
+      }
+      showToast('Mengunggah gambar...');
+      try {
+        var uploaded = await uploadImageFile(file);
+        var alt = (file.name || 'gambar').replace(/\.[^.]+$/, '');
+        insertSnippet('\n![' + alt + '](' + uploaded.url + ')\n', '', '');
+        showToast('Gambar disimpan ke Catatan/assets/');
+      } catch (err) {
+        showToast(err.message || 'Gagal mengunggah gambar');
+      }
+    };
+
+    var imgFileInput = document.createElement('input');
+    imgFileInput.type = 'file';
+    imgFileInput.accept = 'image/*';
+    imgFileInput.hidden = true;
+    imgFileInput.addEventListener('change', function () {
+      if (imgFileInput.files && imgFileInput.files[0]) {
+        handleImageUpload(imgFileInput.files[0]);
+      }
+      imgFileInput.value = '';
+    });
+    wrap.appendChild(imgFileInput);
+
     var toolDefs = [
-      { label: 'B', title: 'Tebal', fn: function () { insertSnippet('**', '**', 'teks tebal'); } },
-      { label: 'I', title: 'Miring', fn: function () { insertSnippet('*', '*', 'teks miring'); } },
+      { label: 'B', title: 'Tebal (Ctrl+B)', fn: function () { insertSnippet('**', '**', 'teks tebal'); } },
+      { label: 'I', title: 'Miring (Ctrl+I)', fn: function () { insertSnippet('*', '*', 'teks miring'); } },
       { label: 'H2', title: 'Subjudul', fn: function () { insertSnippet('\n## ', '', 'Subjudul'); } },
       { label: 'Daftar', title: 'Daftar poin', fn: function () { insertSnippet('\n- ', '', 'poin'); } },
       { label: 'Tugas', title: 'Kotak centang', fn: function () { insertSnippet('\n- [ ] ', '', 'tugas baru'); } },
       { label: 'Kode', title: 'Kode', fn: function () { insertSnippet('`', '`', 'kode'); } },
+      { label: 'Gambar', title: 'Sisipkan gambar (bisa juga Ctrl+V atau seret gambar)', fn: function () { imgFileInput.click(); } },
       { label: '[[Tautan]]', title: 'Tautkan ke catatan lain', fn: function () { insertSnippet('[[', '', ''); } },
       { label: '{{Sisip}}', title: 'Sisipkan isi catatan lain', fn: function () { insertSnippet('{{', '', ''); } }
     ];
@@ -2898,8 +3956,45 @@ a:focus-visible,
 
     textarea.addEventListener('input', function () {
       draft.body = textarea.value;
+      refreshStats();
+      triggerAutoDraft();
       updatePreview();
       checkAutocomplete();
+    });
+
+    // Paste image directly from clipboard (Ctrl+V screenshot)
+    textarea.addEventListener('paste', function (ev) {
+      var items = (ev.clipboardData && ev.clipboardData.items) || [];
+      for (var i = 0; i < items.length; i++) {
+        if (items[i].type && items[i].type.indexOf('image/') === 0) {
+          ev.preventDefault();
+          var blob = items[i].getAsFile();
+          if (blob) handleImageUpload(blob);
+          return;
+        }
+      }
+    });
+
+    // Drag & drop image files onto editor
+    taWrap.addEventListener('dragover', function (ev) {
+      if (ev.dataTransfer && ev.dataTransfer.types && Array.prototype.indexOf.call(ev.dataTransfer.types, 'Files') !== -1) {
+        ev.preventDefault();
+        taWrap.classList.add('is-dragover');
+      }
+    });
+    taWrap.addEventListener('dragleave', function () {
+      taWrap.classList.remove('is-dragover');
+    });
+    taWrap.addEventListener('drop', function (ev) {
+      taWrap.classList.remove('is-dragover');
+      var files = (ev.dataTransfer && ev.dataTransfer.files) || [];
+      for (var i = 0; i < files.length; i++) {
+        if (files[i].type && files[i].type.indexOf('image/') === 0) {
+          ev.preventDefault();
+          handleImageUpload(files[i]);
+          return;
+        }
+      }
     });
 
     textarea.addEventListener('keyup', function (ev) {
@@ -2982,6 +4077,12 @@ a:focus-visible,
     renameLabel.appendChild(document.createTextNode('Perbarui [[tautan]] otomatis bila judul berubah'));
     fLeft.appendChild(renameLabel);
 
+    var statsRow = document.createElement('div');
+    statsRow.className = 'editor-stats';
+    statsRow.appendChild(statsSpan);
+    statsRow.appendChild(draftBadge);
+    fLeft.appendChild(statsRow);
+
     var fRight = document.createElement('div');
     fRight.className = 'editor-footer-right';
 
@@ -3010,6 +4111,7 @@ a:focus-visible,
   /* Render Sidebar Tabs & Lists */
   function renderSidebar() {
     el.searchClearBtn.hidden = !state.searchQuery;
+    updateTrashButton();
 
     document.querySelectorAll('.sidebar-tab').forEach(function (tabBtn) {
       var active = tabBtn.getAttribute('data-tab') === state.sidebarTab;
@@ -3020,14 +4122,12 @@ a:focus-visible,
     var wrap = el.sidebarListWrap;
     wrap.innerHTML = '';
 
-    var q = state.searchQuery.trim().toLowerCase();
+    var parsedSearch = parseSearchQuery(state.searchQuery);
 
-    // If searching, show unified instant search results
-    if (q) {
+    // If searching, show structured instant search results (supports tag:xxx, #xxx, multi-word)
+    if (parsedSearch.hasQuery) {
       var hits = state.notes.filter(function (n) {
-        return n.title.toLowerCase().indexOf(q) !== -1 ||
-          (n.body || '').toLowerCase().indexOf(q) !== -1 ||
-          (n.tags || []).some(function (t) { return t.toLowerCase().indexOf(q) !== -1; });
+        return noteMatchesSearch(n, parsedSearch);
       });
 
       var head = document.createElement('div');
@@ -3039,19 +4139,91 @@ a:focus-visible,
         var empty = document.createElement('div');
         empty.className = 'sidebar-empty';
         empty.innerHTML = '<p>Tidak ada catatan yang cocok dengan "' + escapeHtml(state.searchQuery) + '".</p>';
-        var createBtn = document.createElement('button');
-        createBtn.type = 'button';
-        createBtn.className = 'btn-secondary btn-sm';
-        createBtn.textContent = 'Buat "' + state.searchQuery.trim() + '"';
-        createBtn.addEventListener('click', function () {
-          openOrCreateByTitle(state.searchQuery.trim());
-        });
-        empty.appendChild(createBtn);
+        if (parsedSearch.tagFilters.length === 0) {
+          var createBtn = document.createElement('button');
+          createBtn.type = 'button';
+          createBtn.className = 'btn-secondary btn-sm';
+          createBtn.textContent = 'Buat "' + state.searchQuery.trim() + '"';
+          createBtn.addEventListener('click', function () {
+            openOrCreateByTitle(state.searchQuery.trim());
+          });
+          empty.appendChild(createBtn);
+        }
         wrap.appendChild(empty);
         return;
       }
 
-      wrap.appendChild(buildNoteList(hits));
+      var hitList = document.createElement('div');
+      hitList.className = 'note-list';
+      hits.forEach(function (n) {
+        var isOpen = state.openIds.indexOf(n.id) !== -1;
+        var snip = buildSearchSnippet(n, parsedSearch.textTerms);
+        var subText = snip || ((n.tags && n.tags.length > 0) ? n.tags.map(function (t) { return '#' + t; }).join(' ') : formatDate(n.modified || n.created));
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'note-list-item' + (isOpen ? ' is-open' : '');
+        btn.innerHTML =
+          '<div class="note-list-main">' +
+            '<span class="note-list-title">' + (n.pinned ? '[*] ' : '') + escapeHtml(n.title) + '</span>' +
+            '<span class="note-list-sub">' + escapeHtml(subText) + '</span>' +
+          '</div>';
+        btn.addEventListener('click', function () {
+          openNote(n.id);
+        });
+        hitList.appendChild(btn);
+      });
+      wrap.appendChild(hitList);
+      return;
+    }
+
+    if (state.sidebarTab === 'trash') {
+      var trashHead = document.createElement('div');
+      trashHead.className = 'sidebar-list-header';
+      trashHead.innerHTML = '<span>Tempat Sampah (' + state.trashItems.length + ')</span>';
+      if (state.trashItems.length > 0) {
+        var emptyTrashBtn = document.createElement('button');
+        emptyTrashBtn.type = 'button';
+        emptyTrashBtn.className = 'btn-danger-ghost btn-sm';
+        emptyTrashBtn.textContent = 'Kosongkan';
+        emptyTrashBtn.addEventListener('click', confirmEmptyTrash);
+        trashHead.appendChild(emptyTrashBtn);
+      }
+      wrap.appendChild(trashHead);
+
+      if (state.trashItems.length === 0) {
+        wrap.innerHTML += '<div class="sidebar-empty">Tempat sampah kosong. Catatan yang dihapus akan disimpan sementara di <code>Catatan/.trash/</code>.</div>';
+        return;
+      }
+
+      var trashList = document.createElement('div');
+      trashList.className = 'note-list';
+      state.trashItems.forEach(function (item) {
+        var box = document.createElement('div');
+        box.className = 'trash-item';
+        box.innerHTML =
+          '<div class="trash-item-title">' + escapeHtml(item.title || item.filename) + '</div>' +
+          '<div class="trash-item-meta">Dihapus: ' + escapeHtml(formatDate(item.deletedAt)) + '</div>';
+        var act = document.createElement('div');
+        act.className = 'trash-item-actions';
+
+        var restoreBtn = document.createElement('button');
+        restoreBtn.type = 'button';
+        restoreBtn.className = 'btn-secondary btn-sm';
+        restoreBtn.textContent = 'Pulihkan';
+        restoreBtn.addEventListener('click', function () { restoreTrashItem(item.filename); });
+
+        var permBtn = document.createElement('button');
+        permBtn.type = 'button';
+        permBtn.className = 'btn-danger-ghost btn-sm';
+        permBtn.textContent = 'Hapus Permanen';
+        permBtn.addEventListener('click', function () { confirmPermanentDeleteTrash(item.filename, item.title); });
+
+        act.appendChild(restoreBtn);
+        act.appendChild(permBtn);
+        box.appendChild(act);
+        trashList.appendChild(box);
+      });
+      wrap.appendChild(trashList);
       return;
     }
 
@@ -3627,9 +4799,143 @@ a:focus-visible,
     el.sidebarBackdrop.classList.remove('is-visible');
   }
 
+  /* Command Palette (Ctrl+P) */
+  var cmdState = { items: [], selected: 0 };
+
+  function buildCommandItems(query) {
+    var q = String(query || '').trim().toLowerCase();
+    var actionsOnly = q.indexOf('>') === 0;
+    var term = actionsOnly ? q.slice(1).trim() : q;
+
+    var actions = [
+      { label: '+ Catatan Baru', sub: 'Alt+N', kind: 'Perintah', run: function () { createNewNote(); } },
+      { label: 'Catatan Harian (' + formatTodayIsoDate() + ')', sub: 'Alt+D', kind: 'Perintah', run: function () { openOrCreateDailyNote(); } },
+      { label: 'Buat dari Template', sub: '#template', kind: 'Perintah', run: function () { showTemplateModal(); } },
+      { label: state.showGraph ? 'Tutup Peta Hubungan' : 'Buka Peta Hubungan', sub: 'Grafik', kind: 'Perintah', run: function () { toggleGraph(); } },
+      { label: 'Ganti Mode Tampilan (' + (state.viewMode === 'river' ? 'ke Tunggal' : 'ke Aliran') + ')', sub: 'Tampilan', kind: 'Perintah', run: function () { el.viewModeBtn.click(); } },
+      { label: 'Ganti Tema (' + (state.theme === 'dark' ? 'Terang' : 'Gelap') + ')', sub: 'Tema', kind: 'Perintah', run: function () { applyTheme(state.theme === 'dark' ? 'light' : 'dark'); } },
+      { label: 'Muat Ulang Folder Catatan', sub: 'Sinkronisasi', kind: 'Perintah', run: function () { loadNotes(false).then(function () { showToast('Folder Catatan dimuat ulang'); }); } },
+      { label: 'Unduh Backup .zip', sub: 'Ekspor', kind: 'Perintah', run: function () { window.location.href = '/api/export/zip'; } },
+      { label: 'Buka Tempat Sampah' + (state.trashCount > 0 ? ' (' + state.trashCount + ')' : ''), sub: '.trash', kind: 'Perintah', run: function () { openTrashView(); } },
+      { label: 'Buka Folder Catatan di Explorer', sub: 'Windows', kind: 'Perintah', run: function () { api('POST', '/api/open-folder'); } },
+      { label: 'Pintasan Keyboard & Sintaks', sub: 'Bantuan', kind: 'Perintah', run: function () { showShortcutsModal(); } }
+    ];
+
+    var matchedActions = actions.filter(function (a) {
+      return !term || (a.label + ' ' + a.sub).toLowerCase().indexOf(term) !== -1;
+    });
+
+    var matchedNotes = [];
+    if (!actionsOnly) {
+      matchedNotes = state.notes.filter(function (n) {
+        return !term ||
+          n.title.toLowerCase().indexOf(term) !== -1 ||
+          (n.tags || []).some(function (t) { return t.toLowerCase().indexOf(term) !== -1; });
+      }).slice(0, 12).map(function (n) {
+        return {
+          label: n.title,
+          sub: (n.tags && n.tags.length > 0) ? n.tags.map(function (t) { return '#' + t; }).join(' ') : 'Catatan',
+          kind: 'Catatan',
+          run: function () { openNote(n.id, { insertAtTop: true }); }
+        };
+      });
+    }
+
+    return matchedNotes.concat(matchedActions);
+  }
+
+  function renderCommandPalette() {
+    el.cmdList.innerHTML = '';
+    if (cmdState.items.length === 0) {
+      el.cmdList.innerHTML = '<div class="sidebar-empty">Tidak ada catatan atau perintah yang cocok.</div>';
+      return;
+    }
+    cmdState.items.forEach(function (item, idx) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cmd-item' + (idx === cmdState.selected ? ' is-selected' : '');
+      btn.innerHTML =
+        '<span>' + escapeHtml(item.label) + '</span>' +
+        '<span class="cmd-item-sub">' + escapeHtml(item.sub) + '</span>';
+      btn.addEventListener('click', function () {
+        closeCommandPalette();
+        item.run();
+      });
+      el.cmdList.appendChild(btn);
+    });
+    var selEl = el.cmdList.querySelector('.cmd-item.is-selected');
+    if (selEl) selEl.scrollIntoView({ block: 'nearest' });
+  }
+
+  function openCommandPalette() {
+    closeMobileDrawer();
+    el.cmdInput.value = '';
+    cmdState.items = buildCommandItems('');
+    cmdState.selected = 0;
+    renderCommandPalette();
+    el.cmdOverlay.hidden = false;
+    el.cmdInput.focus();
+  }
+
+  function closeCommandPalette() {
+    el.cmdOverlay.hidden = true;
+  }
+
+  el.cmdInput.addEventListener('input', function () {
+    cmdState.items = buildCommandItems(el.cmdInput.value);
+    cmdState.selected = 0;
+    renderCommandPalette();
+  });
+
+  el.cmdInput.addEventListener('keydown', function (ev) {
+    if (ev.key === 'ArrowDown') {
+      ev.preventDefault();
+      if (cmdState.items.length > 0) {
+        cmdState.selected = (cmdState.selected + 1) % cmdState.items.length;
+        renderCommandPalette();
+      }
+    } else if (ev.key === 'ArrowUp') {
+      ev.preventDefault();
+      if (cmdState.items.length > 0) {
+        cmdState.selected = (cmdState.selected - 1 + cmdState.items.length) % cmdState.items.length;
+        renderCommandPalette();
+      }
+    } else if (ev.key === 'Enter') {
+      ev.preventDefault();
+      if (cmdState.items[cmdState.selected]) {
+        var picked = cmdState.items[cmdState.selected];
+        closeCommandPalette();
+        picked.run();
+      }
+    } else if (ev.key === 'Escape') {
+      ev.preventDefault();
+      closeCommandPalette();
+    }
+  });
+
+  el.cmdOverlay.addEventListener('click', function (ev) {
+    if (ev.target === el.cmdOverlay) closeCommandPalette();
+  });
+
+  el.lightboxOverlay.addEventListener('click', closeLightbox);
+
   /* Bind Global Controls */
-  el.newNoteBtn.addEventListener('click', createNewNote);
-  el.mobileNewBtn.addEventListener('click', createNewNote);
+  el.newNoteBtn.addEventListener('click', function () { createNewNote(); });
+  el.mobileNewBtn.addEventListener('click', function () { createNewNote(); });
+  el.dailyNoteBtn.addEventListener('click', openOrCreateDailyNote);
+  el.templateBtn.addEventListener('click', showTemplateModal);
+  el.refreshBtn.addEventListener('click', function () {
+    loadNotes(false).then(function () {
+      if (state.sidebarTab === 'trash') loadTrash();
+      showToast('Folder Catatan dimuat ulang');
+    });
+  });
+  el.cmdPaletteBtn.addEventListener('click', openCommandPalette);
+  el.backupZipBtn.addEventListener('click', function () {
+    window.location.href = '/api/export/zip';
+    showToast('Mengunduh backup .zip...');
+  });
+  el.trashBtn.addEventListener('click', openTrashView);
 
   el.mobileMenuBtn.addEventListener('click', openMobileDrawer);
   el.sidebarBackdrop.addEventListener('click', closeMobileDrawer);
@@ -3675,6 +4981,9 @@ a:focus-visible,
   el.searchInput.addEventListener('input', function () {
     state.searchQuery = el.searchInput.value;
     renderSidebar();
+    if (!state.showGraph && Object.keys(state.editingIds).length === 0) {
+      renderStoryRiver();
+    }
   });
 
   el.searchClearBtn.addEventListener('click', function () {
@@ -3682,6 +4991,9 @@ a:focus-visible,
     el.searchInput.value = '';
     el.searchInput.focus();
     renderSidebar();
+    if (!state.showGraph && Object.keys(state.editingIds).length === 0) {
+      renderStoryRiver();
+    }
   });
 
   document.querySelectorAll('.sidebar-tab').forEach(function (tabBtn) {
@@ -3749,11 +5061,25 @@ a:focus-visible,
 
   document.addEventListener('keydown', function (ev) {
     if (ev.key === 'Escape') {
+      if (!el.lightboxOverlay.hidden) {
+        closeLightbox();
+        return;
+      }
+      if (!el.cmdOverlay.hidden) {
+        closeCommandPalette();
+        return;
+      }
       if (!el.modalOverlay.hidden) {
         closeModal();
         return;
       }
       closeMobileDrawer();
+    }
+    if ((ev.ctrlKey || ev.metaKey) && !ev.altKey && ev.key.toLowerCase() === 'p') {
+      ev.preventDefault();
+      if (el.cmdOverlay.hidden) openCommandPalette();
+      else closeCommandPalette();
+      return;
     }
     if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
       ev.preventDefault();
@@ -3765,12 +5091,22 @@ a:focus-visible,
       ev.preventDefault();
       createNewNote();
     }
+    if (ev.altKey && ev.key.toLowerCase() === 'd') {
+      ev.preventDefault();
+      openOrCreateDailyNote();
+    }
   });
 
   /* Boot */
   applyTheme(state.theme);
   updateViewModeButton();
   loadNotes(true);
+  setInterval(pollExternalChanges, 4000);
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState === 'visible') {
+      pollExternalChanges();
+    }
+  });
 })();
 </script>
 </body>

@@ -14,6 +14,17 @@ Cukup download **satu file saja** (`START.exe`) untuk langsung menjalankan aplik
 2. Simpan `START.exe` di folder mana saja sesuai keinginan.
 3. Klik dua kali `START.exe` — aplikasi akan membuka browser lokal secara otomatis dan menampilkan ikon di system tray Windows.
 
+## Fitur Utama
+
+- **Aliran Catatan & Fokus Tunggal** — Buka beberapa kartu catatan sekaligus atau fokus pada satu catatan.
+- **Tautan Wiki, Transklusi & Peta Hubungan** — `[[Nama Catatan]]` dengan saran otomatis & pembaruan tautan saat judul diganti, `{{Nama Catatan}}` untuk menyisipkan isi, rujukan balik (*backlinks*), dan grafik hubungan interaktif.
+- **Gambar Lokal (`Ctrl+V` / Seret & Lepas)** — Tempel screenshot atau seret gambar langsung ke editor; otomatis tersimpan di `Catatan/assets/` dengan pratinjau lightbox.
+- **Catatan Harian (`Alt+D`) & Template (`#template`)** — Buat jurnal harian sekali tekan dan pilih template bawaan atau kustom (`{{tanggal}}`, `{{waktu}}`).
+- **Daftar Isi Otomatis & Statistik Kata** — TOC yang bisa dilipat untuk catatan panjang serta hitungan kata/karakter dan estimasi waktu baca.
+- **Command Palette (`Ctrl+P`) & Pencarian Lanjutan (`Ctrl+K`)** — Lompat cepat antar catatan/perintah, filter `tag:nama` atau `#tag`, serta sorotan kata di dalam catatan.
+- **Keamanan Data Lokal** — Cegah `START.exe` berjalan ganda (*single-instance*), tempat sampah `Catatan/.trash/` yang bisa dipulihkan, simpan draf otomatis (*draft recovery*), dan sinkronisasi otomatis bila file `.md` diubah dari luar.
+- **Cetak PDF & Backup `.zip`** — Tombol **Cetak** di setiap kartu dengan tata letak cetak rapi serta unduh seluruh catatan & gambar dalam satu berkas `.zip`.
+
 ## Source Code
 
 Jika ingin mengedit atau membangun ulang `START.exe`, seluruh source code beserta skrip build (`build.bat`) tersedia di folder [`Source/`](Source/).
