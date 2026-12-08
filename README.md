@@ -23,8 +23,10 @@ Cukup download **satu file saja** (`START.exe`) untuk langsung menjalankan aplik
 - **Daftar Isi Otomatis & Statistik Kata** — TOC yang bisa dilipat untuk catatan panjang serta hitungan kata/karakter dan estimasi waktu baca.
 - **Command Palette (`Ctrl+P`) & Pencarian Lanjutan (`Ctrl+K`)** — Lompat cepat antar catatan/perintah, filter `tag:nama` atau `#tag`, serta sorotan kata di dalam catatan.
 - **Keamanan Data Lokal** — Cegah `START.exe` berjalan ganda (*single-instance*), tempat sampah `Catatan/.trash/` yang bisa dipulihkan, simpan draf otomatis (*draft recovery*), dan sinkronisasi otomatis bila file `.md` diubah dari luar.
+- **Ramah Agen AI (`Catatan/AGENTS.md`)** — Berkas `AGENTS.md` otomatis dibuat di dalam folder `Catatan/` (tersembunyi dari daftar kartu) agar agen AI langsung paham aturan frontmatter, wiki-link, template, gambar lokal, dan tempat sampah saat mengolah catatanmu.
 - **Cetak PDF & Backup `.zip`** — Tombol **Cetak** di setiap kartu dengan tata letak cetak rapi serta unduh seluruh catatan & gambar dalam satu berkas `.zip`.
 
-## Source Code
+## Landing Page & Source Code
 
-Jika ingin mengedit atau membangun ulang `START.exe`, seluruh source code beserta skrip build (`build.bat`) tersedia di folder [`Source/`](Source/).
+- Halaman promosi aplikasi tersedia di [`index.html`](index.html) (siap dipublikasikan lewat GitHub Pages).
+- Jika ingin mengedit atau membangun ulang `START.exe`, seluruh source code beserta skrip build (`build.bat`) tersedia di folder [`Source/`](Source/).

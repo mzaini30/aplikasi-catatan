@@ -1,0 +1,1540 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pustaka Catatan - Aplikasi Catatan Wiki Lokal dalam Satu File START.exe</title>
+<meta name="description" content="Aplikasi catatan lokal bergaya wiki untuk Windows. Cukup unduh satu berkas START.exe (199 KB), semua catatan tersimpan sebagai Markdown di folder Catatan lengkap dengan AGENTS.md untuk agen AI.">
+<style>
+:root,
+[data-theme="light"] {
+  --bg: #F4F0E6;
+  --surface: #FFFDF8;
+  --surface-2: #ECE6D9;
+  --surface-hover: #E4DCCB;
+  --border: #DDD4C3;
+  --border-strong: #C5B9A5;
+  --text: #1F1C18;
+  --text-muted: #575046;
+  --accent: #A53B1C;
+  --accent-hover: #872E14;
+  --accent-on: #FFFDF8;
+  --accent-soft: #F5E3DC;
+  --accent-soft-text: #7A2911;
+  --code-bg: #EFE9DC;
+  --mark-bg: #F4E0A4;
+  --shadow-card: 0 2px 4px rgba(31, 28, 24, 0.05), 0 10px 28px rgba(31, 28, 24, 0.06);
+  --graph-node: #3E3932;
+  --graph-edge: #C2B6A0;
+}
+
+[data-theme="dark"] {
+  --bg: #151412;
+  --surface: #1F1D1A;
+  --surface-2: #191714;
+  --surface-hover: #2A2622;
+  --border: #322D28;
+  --border-strong: #4A433B;
+  --text: #ECE6DC;
+  --text-muted: #B0A79B;
+  --accent: #E07A57;
+  --accent-hover: #EC9070;
+  --accent-on: #191613;
+  --accent-soft: #36231C;
+  --accent-soft-text: #F2A88C;
+  --code-bg: #26221E;
+  --mark-bg: #54451E;
+  --shadow-card: 0 2px 6px rgba(0, 0, 0, 0.25), 0 12px 32px rgba(0, 0, 0, 0.35);
+  --graph-node: #C7BEB0;
+  --graph-edge: #4B443B;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 66px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-family: 'Charter', Georgia, Cambria, serif;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 14.5px;
+  color: var(--text-muted);
+}
+
+.nav-links a {
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+.nav-links a:hover {
+  color: var(--text);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 7px;
+  border: 1px solid transparent;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: var(--accent-on);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+}
+
+.btn-lg {
+  padding: 13px 24px;
+  font-size: 15.5px;
+  border-radius: 8px;
+}
+
+.btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-hover);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border-color: var(--border);
+  padding: 8px 12px;
+  font-size: 13.5px;
+}
+
+.btn-ghost:hover {
+  color: var(--text);
+  background: var(--surface-2);
+}
+
+/* Hero Section */
+.hero {
+  padding: 58px 0 64px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.02fr 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 12.5px;
+  color: var(--accent-soft-text);
+  background: var(--accent-soft);
+  padding: 4px 10px;
+  border-radius: 5px;
+  margin-bottom: 16px;
+}
+
+.hero h1 {
+  margin: 0 0 18px;
+  font-family: 'Charter', Georgia, Cambria, serif;
+  font-size: clamp(32px, 4.4vw, 48px);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.hero-lead {
+  margin: 0 0 26px;
+  font-size: 17.5px;
+  line-height: 1.6;
+  color: var(--text-muted);
+  max-width: 52ch;
+}
+
+.hero-cta-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.hero-facts li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.fact-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+/* Interactive Mini-App Preview */
+.demo-shell {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 11px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.demo-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--surface-2);
+  border-bottom: 1px solid var(--border);
+}
+
+.demo-address {
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.demo-tabs {
+  display: flex;
+  gap: 4px;
+}
+
+.demo-tab {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 5px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.demo-tab:hover {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.demo-tab.is-active {
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--accent);
+}
+
+.demo-body {
+  padding: 20px 22px 18px;
+  min-height: 356px;
+}
+
+.demo-card-title {
+  margin: 0 0 6px;
+  font-family: 'Charter', Georgia, Cambria, serif;
+  font-size: 22px;
+  line-height: 1.25;
+}
+
+.demo-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-bottom: 12px;
+}
+
+.demo-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.demo-tag {
+  font-size: 12px;
+  background: var(--surface-2);
+  color: var(--text-muted);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.demo-prose {
+  font-size: 14.5px;
+  line-height: 1.65;
+}
+
+.demo-prose p {
+  margin: 0 0 11px;
+}
+
+.demo-prose code {
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 12.5px;
+  background: var(--code-bg);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.demo-wikilink {
+  background: none;
+  border: none;
+  border-bottom: 1px solid var(--accent);
+  color: var(--accent);
+  padding: 0 1px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.demo-wikilink:hover {
+  background: var(--accent-soft);
+}
+
+.demo-tasks {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.demo-tasks label {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  cursor: pointer;
+  font-size: 14.5px;
+}
+
+.demo-tasks input[type="checkbox"] {
+  margin-top: 4px;
+  accent-color: var(--accent);
+  width: 15px;
+  height: 15px;
+}
+
+.demo-tasks .is-done {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.demo-backlinks {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-size: 12.5px;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.demo-hint {
+  margin: 0;
+  padding: 9px 14px;
+  font-size: 12px;
+  color: var(--text-muted);
+  background: var(--surface-2);
+  border-top: 1px solid var(--border);
+}
+
+.demo-graph-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.demo-graph-svg {
+  width: 100%;
+  height: 268px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.demo-graph-node {
+  cursor: pointer;
+}
+
+.demo-graph-node text {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 12px;
+  fill: var(--text);
+  font-weight: 600;
+}
+
+.demo-code-preview {
+  margin: 0;
+  padding: 14px;
+  background: var(--code-bg);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  overflow-x: auto;
+  color: var(--text);
+  white-space: pre-wrap;
+}
+
+/* Editorial Pillars (Alternating Asymmetric Rows) */
+.section {
+  padding: 72px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-head {
+  max-width: 62ch;
+  margin-bottom: 44px;
+}
+
+.section-kicker {
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 12.5px;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+
+.section-head h2 {
+  margin: 0 0 12px;
+  font-family: 'Charter', Georgia, Cambria, serif;
+  font-size: clamp(26px, 3.2vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+}
+
+.section-head p {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 16.5px;
+}
+
+.pillar-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+}
+
+.pillar-row {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.pillar-row.is-reversed .pillar-text {
+  order: 2;
+}
+
+.pillar-text h3 {
+  margin: 0 0 12px;
+  font-family: 'Charter', Georgia, Cambria, serif;
+  font-size: 24px;
+  line-height: 1.28;
+}
+
+.pillar-text p {
+  margin: 0 0 14px;
+  color: var(--text-muted);
+}
+
+.pillar-points {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 15px;
+}
+
+.pillar-points li {
+  padding-left: 18px;
+  position: relative;
+}
+
+.pillar-points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.artifact-panel {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 20px 22px;
+  box-shadow: var(--shadow-card);
+}
+
+.artifact-title {
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 12px;
+  color: var(--text-muted);
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tree-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.tree-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 8px;
+  border-radius: 5px;
+  background: var(--surface-2);
+}
+
+.tree-note {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.syntax-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.syntax-table td {
+  padding: 9px 6px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.syntax-table tr:last-child td {
+  border-bottom: none;
+}
+
+.syntax-table code {
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 12.5px;
+  background: var(--code-bg);
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+/* Complete Feature Index (2-Column Editorial List) */
+.feature-index {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0 40px;
+}
+
+.feature-entry {
+  display: grid;
+  grid-template-columns: 34px 1fr;
+  gap: 12px;
+  padding: 18px 0;
+  border-top: 1px solid var(--border);
+}
+
+.feature-num {
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 13px;
+  color: var(--accent);
+  font-weight: 600;
+  padding-top: 2px;
+}
+
+.feature-entry h3 {
+  margin: 0 0 4px;
+  font-size: 16.5px;
+  font-weight: 700;
+}
+
+.feature-entry p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--text-muted);
+}
+
+.feature-entry code {
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 12.5px;
+  background: var(--code-bg);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* Quick Start Strip */
+.start-strip {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 28px 30px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.start-step-label {
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 12px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.start-step h3 {
+  margin: 0 0 6px;
+  font-size: 16.5px;
+}
+
+.start-step p {
+  margin: 0;
+  font-size: 14.5px;
+  color: var(--text-muted);
+}
+
+/* FAQ */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 780px;
+}
+
+.faq-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 14px 18px;
+}
+
+.faq-item[open] {
+  border-color: var(--border-strong);
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 15.5px;
+  list-style: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item summary::after {
+  content: "+";
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 18px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.faq-item[open] summary::after {
+  content: "-";
+}
+
+.faq-item p {
+  margin: 12px 0 2px;
+  font-size: 14.5px;
+  color: var(--text-muted);
+}
+
+.faq-item code {
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 12.5px;
+  background: var(--code-bg);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* Final CTA Band */
+.cta-band {
+  padding: 64px 0;
+}
+
+.cta-box {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  padding: 40px 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-card);
+}
+
+.cta-copy {
+  max-width: 54ch;
+}
+
+.cta-copy h2 {
+  margin: 0 0 8px;
+  font-family: 'Charter', Georgia, Cambria, serif;
+  font-size: clamp(24px, 3vw, 32px);
+  line-height: 1.22;
+}
+
+.cta-copy p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.cta-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* Footer */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 0 36px;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
+.footer-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.support-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 5px 10px;
+}
+
+.support-inline code {
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 12.5px;
+  color: var(--text);
+}
+
+.copy-btn {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.copy-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.footer-links {
+  display: flex;
+  gap: 18px;
+}
+
+.footer-links a {
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .hero-grid,
+  .pillar-row,
+  .feature-index,
+  .start-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .pillar-row.is-reversed .pillar-text {
+    order: 0;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .hero {
+    padding: 38px 0 46px;
+  }
+
+  .section {
+    padding: 52px 0;
+  }
+
+  .cta-box {
+    padding: 28px 22px;
+  }
+}
+
+@media (max-width: 520px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .header-inner {
+    min-height: 60px;
+  }
+
+  .header-actions .btn-primary {
+    padding: 8px 12px;
+    font-size: 13px;
+  }
+
+  .tree-list li {
+    flex-direction: column;
+    gap: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="#atas">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+        <rect x="2" y="2" width="28" height="28" rx="6" fill="var(--accent)"/>
+        <line x1="10" y1="21" x2="21" y2="11" stroke="var(--accent-on)" stroke-width="2.4" stroke-linecap="round"/>
+        <circle cx="10" cy="21" r="4" fill="var(--accent-on)"/>
+        <circle cx="22" cy="11" r="4" fill="var(--accent-on)"/>
+      </svg>
+      <span>Pustaka Catatan</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#keunggulan">Keunggulan</a>
+      <a href="#agen-ai">Ramah Agen AI</a>
+      <a href="#fitur">Semua Fitur</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="header-actions">
+      <button type="button" class="btn btn-ghost" id="themeBtn" aria-label="Ganti tema terang atau gelap">Gelap</button>
+      <a class="btn btn-primary" href="./START.exe" download="START.exe">Download START.exe</a>
+    </div>
+  </div>
+</header>
+
+<main id="atas">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Satu berkas Windows · 199 KB · 100% lokal</span>
+        <h1>Satu file, ribuan catatan yang saling terhubung.</h1>
+        <p class="hero-lead">
+          Pustaka Catatan adalah aplikasi catatan bergaya wiki untuk Windows. Cukup unduh satu berkas <strong>START.exe</strong>, jalankan tanpa instalasi, dan semua catatanmu tersimpan rapi sebagai berkas Markdown biasa di folder <strong>Catatan/</strong>.
+        </p>
+
+        <div class="hero-cta-row">
+          <a class="btn btn-primary btn-lg" href="./START.exe" download="START.exe">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"/>
+              <path d="m7 10 5 5 5-5"/>
+              <path d="M5 20h14"/>
+            </svg>
+            Download START.exe
+          </a>
+          <a class="btn btn-secondary btn-lg" href="https://github.com/mzaini30/aplikasi-catatan/tree/main/Source" target="_blank" rel="noopener noreferrer">
+            Lihat Source Code
+          </a>
+        </div>
+
+        <ul class="hero-facts">
+          <li><span class="fact-dot"></span>Cukup 1 file (199 KB)</li>
+          <li><span class="fact-dot"></span>Tanpa instalasi dan tanpa akun</li>
+          <li><span class="fact-dot"></span>Format Markdown (.md) terbuka</li>
+          <li><span class="fact-dot"></span>Otomatis membuat AGENTS.md untuk agen AI</li>
+        </ul>
+      </div>
+
+      <div class="demo-shell" aria-label="Pratinjau interaktif Pustaka Catatan">
+        <div class="demo-topbar">
+          <span class="demo-address">http://127.0.0.1:50472/</span>
+          <div class="demo-tabs" role="tablist" aria-label="Mode pratinjau">
+            <button type="button" class="demo-tab is-active" data-demo-tab="note" role="tab" aria-selected="true">Catatan</button>
+            <button type="button" class="demo-tab" data-demo-tab="graph" role="tab" aria-selected="false">Peta</button>
+            <button type="button" class="demo-tab" data-demo-tab="agents" role="tab" aria-selected="false">AGENTS.md</button>
+          </div>
+        </div>
+        <div class="demo-body" id="demoBody"></div>
+        <p class="demo-hint" id="demoHint">Coba klik tautan berwarna terakota, centang daftar tugas, atau buka tab Peta dan AGENTS.md.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="keunggulan">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker">KEUNGGULAN INTI</p>
+        <h2>Dirancang untuk berpikir panjang, bukan terkunci di aplikasi tertutup.</h2>
+        <p>Ringan seperti file teks biasa, namun punya navigasi jaringan gagasan bergaya TiddlyWiki yang nyaman dipakai setiap hari.</p>
+      </div>
+
+      <div class="pillar-stack">
+        <div class="pillar-row">
+          <div class="pillar-text">
+            <h3>Cukup simpan satu file START.exe, seluruh datamu tetap di komputermu.</h3>
+            <p>
+              Tidak ada database biner yang rumit, tidak perlu langganan bulanan, dan tidak ada data yang dikirim ke server luar. Saat <code>START.exe</code> dijalankan, ia menyalakan server lokal di <code>127.0.0.1</code> dengan port acak dan membaca langsung folder <code>Catatan/</code> di sebelahnya.
+            </p>
+            <ul class="pillar-points">
+              <li>Mudah dipindahkan ke komputer lain atau flashdisk bersama foldernya.</li>
+              <li>Tetap bisa dibuka dan diedit kapan saja memakai Notepad, VS Code, atau Git.</li>
+              <li>Dilengkapi tempat sampah <code>Catatan/.trash/</code> dan tombol sekali klik <strong>Backup .zip</strong>.</li>
+            </ul>
+          </div>
+          <div class="artifact-panel">
+            <div class="artifact-title">
+              <span>Struktur Folder Lokal</span>
+              <span>Portabel 100%</span>
+            </div>
+            <ul class="tree-list">
+              <li><span>START.exe</span><span class="tree-note">Aplikasi tunggal (199 KB)</span></li>
+              <li><span>Catatan/AGENTS.md</span><span class="tree-note">Panduan otomatis untuk agen AI</span></li>
+              <li><span>Catatan/Selamat Datang.md</span><span class="tree-note">Catatan Markdown + YAML</span></li>
+              <li><span>Catatan/2026-12-09.md</span><span class="tree-note">Catatan Harian (Alt+D)</span></li>
+              <li><span>Catatan/assets/</span><span class="tree-note">Gambar dari Ctrl+V / seret</span></li>
+              <li><span>Catatan/.trash/</span><span class="tree-note">Sampah yang bisa dipulihkan</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="pillar-row is-reversed">
+          <div class="pillar-text">
+            <h3>Hubungkan ide lewat wiki-link, sisipan isi, dan peta hubungan.</h3>
+            <p>
+              Buka banyak kartu catatan dalam satu aliran baca (<em>Story River</em>) atau pindah ke mode fokus tunggal. Setiap rujukan antar catatan terlacak otomatis melalui bagian <strong>Dirujuk oleh (Backlinks)</strong> dan <strong>Peta Hubungan</strong> interaktif.
+            </p>
+            <ul class="pillar-points">
+              <li>Ketik <code>[[</code> di editor untuk saran judul otomatis, atau buat catatan baru langsung dari tautan kosong.</li>
+              <li>Saat kamu mengganti judul catatan, semua <code>[[tautan]]</code> dan <code>{{sisipan}}</code> di catatan lain ikut diperbarui otomatis.</li>
+              <li>Temukan catatan yang belum dibuat (<em>Belum Ada</em>) dan catatan yang belum terhubung (<em>Yatim</em>).</li>
+            </ul>
+          </div>
+          <div class="artifact-panel">
+            <div class="artifact-title">
+              <span>Sintaks Ringkas di Editor</span>
+              <span>Markdown + Wiki</span>
+            </div>
+            <table class="syntax-table">
+              <tr>
+                <td><code>[[Rencana Proyek]]</code></td>
+                <td>Tautkan ke catatan lain (otomatis dibuat jika belum ada)</td>
+              </tr>
+              <tr>
+                <td><code>[[Rencana Proyek|lihat]]</code></td>
+                <td>Tautan dengan teks tampilan berbeda</td>
+              </tr>
+              <tr>
+                <td><code>{{Daftar Ide}}</code></td>
+                <td>Sisipkan isi catatan lain langsung di dalam catatan (transklusi)</td>
+              </tr>
+              <tr>
+                <td><code>- [ ] Tugas hari ini</code></td>
+                <td>Kotak centang yang bisa diklik langsung tanpa masuk mode edit</td>
+              </tr>
+              <tr>
+                <td><code>![bagan](/assets/a.png)</code></td>
+                <td>Gambar lokal hasil tempel <code>Ctrl+V</code> dengan pratinjau penuh</td>
+              </tr>
+            </table>
+          </div>
+        </div>
+
+        <div class="pillar-row" id="agen-ai">
+          <div class="pillar-text">
+            <h3>Siap diolah agen AI berkat berkas <code>Catatan/AGENTS.md</code> bawaan.</h3>
+            <p>
+              Saat folder <code>Catatan/</code> pertama kali dibuat (atau saat <code>START.exe</code> dijalankan), aplikasi otomatis menyiapkan <code>Catatan/AGENTS.md</code>. Berkas ini memberi tahu agen AI (seperti Claude Code, Codex, Cursor, atau Antigravity) aturan persis aplikasi ini, sambil tetap tersembunyi dari daftar kartu catatanmu.
+            </p>
+            <ul class="pillar-points">
+              <li>Agen AI langsung tahu format YAML frontmatter, slug <code>id</code>, dan lokasi gambar <code>assets/</code>.</li>
+              <li>Agen diarahkan memperbarui <code>[[wiki-link]]</code> saat mengganti judul dan memindahkan catatan yang dihapus ke <code>.trash/</code>.</li>
+              <li>Begitu agen selesai mengubah berkas <code>.md</code>, tampilan di browser otomatis tersinkronisasi dalam beberapa detik.</li>
+            </ul>
+          </div>
+          <div class="artifact-panel">
+            <div class="artifact-title">
+              <span>Catatan/AGENTS.md</span>
+              <span>Dibuat otomatis oleh START.exe</span>
+            </div>
+<pre class="demo-code-preview"># Panduan Agen AI untuk Folder Catatan
+
+- Catatan/*.md   : Berkas catatan aktif (UTF-8 tanpa BOM)
+- Catatan/assets : Gambar lokal (![alt](/assets/file.png))
+- Catatan/.trash : Tempat sampah (jangan hapus permanen)
+- AGENTS.md      : Diabaikan oleh tampilan aplikasi
+
+Aturan utama:
+1. Jaga frontmatter: id, title, tags, created, modified, pinned.
+2. Saat mengubah title, perbarui [[Judul Lama]] di catatan lain.
+3. Gunakan #harian (YYYY-MM-DD) dan #template ({{tanggal}}).</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fitur">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker">KELENGKAPAN FITUR</p>
+        <h2>Semua yang dibutuhkan untuk mencatat harian, riset, dan dokumentasi.</h2>
+        <p>Tanpa plugin tambahan dan tanpa konfigurasi rumit. Semua langsung tersedia begitu <code>START.exe</code> dibuka.</p>
+      </div>
+
+      <div class="feature-index">
+        <div class="feature-entry">
+          <span class="feature-num">01</span>
+          <div>
+            <h3>Tempel dan seret gambar lokal</h3>
+            <p>Tekan <code>Ctrl+V</code> untuk menempel screenshot atau seret berkas gambar ke editor. Tersimpan di <code>Catatan/assets/</code> dengan tampilan klik-perbesar (lightbox).</p>
+          </div>
+        </div>
+        <div class="feature-entry">
+          <span class="feature-num">02</span>
+          <div>
+            <h3>Catatan Harian sekali tekan</h3>
+            <p>Tekan <code>Alt+D</code> atau klik <strong>Catatan Harian</strong> untuk langsung membuka jurnal hari ini (<code>YYYY-MM-DD</code>) dengan tag <code>#harian</code>.</p>
+          </div>
+        </div>
+        <div class="feature-entry">
+          <span class="feature-num">03</span>
+          <div>
+            <h3>Template bawaan dan kustom</h3>
+            <p>Gunakan template Notulen Rapat, Ringkasan Buku, atau Rencana Proyek, atau beri tag <code>#template</code> pada catatanmu sendiri dengan variabel <code>{{tanggal}}</code> dan <code>{{waktu}}</code>.</p>
+          </div>
+        </div>
+        <div class="feature-entry">
+          <span class="feature-num">04</span>
+          <div>
+            <h3>Command Palette (Ctrl+P)</h3>
+            <p>Lompat ke catatan mana saja atau jalankan perintah (tema, peta hubungan, catatan harian, backup, tempat sampah) sepenuhnya dari keyboard.</p>
+          </div>
+        </div>
+        <div class="feature-entry">
+          <span class="feature-num">05</span>
+          <div>
+            <h3>Pencarian lanjutan dan sorotan kata</h3>
+            <p>Tekan <code>Ctrl+K</code> untuk mencari multi-kata dan filter tag seperti <code>tag:proyek rapat</code>. Kata yang dicari ikut disorot di dalam catatan terbuka.</p>
+          </div>
+        </div>
+        <div class="feature-entry">
+          <span class="feature-num">06</span>
+          <div>
+            <h3>Daftar Isi otomatis dan statistik kata</h3>
+            <p>Catatan dengan dua atau lebih subjudul otomatis menampilkan Daftar Isi yang bisa dilipat, lengkap dengan hitungan kata dan estimasi waktu baca.</p>
+          </div>
+        </div>
+        <div class="feature-entry">
+          <span class="feature-num">07</span>
+          <div>
+            <h3>Simpan draf otomatis</h3>
+            <p>Ketikan di editor tersimpan berkala di browser. Jika tab tidak sengaja tertutup sebelum menekan <code>Ctrl+S</code>, muncul pilihan <strong>Pulihkan Draf</strong>.</p>
+          </div>
+        </div>
+        <div class="feature-entry">
+          <span class="feature-num">08</span>
+          <div>
+            <h3>Sinkronisasi perubahan dari luar</h3>
+            <p>Mengedit berkas <code>.md</code> lewat VS Code, agen AI, atau Google Drive langsung terdeteksi dan diperbarui di browser tanpa perlu restart aplikasi.</p>
+          </div>
+        </div>
+        <div class="feature-entry">
+          <span class="feature-num">09</span>
+          <div>
+            <h3>Tempat sampah yang aman</h3>
+            <p>Menghapus catatan memindahkannya ke <code>Catatan/.trash/</code>. Kamu bisa memulihkan kembali catatan yang terhapus kapan saja dari menu Sampah.</p>
+          </div>
+        </div>
+        <div class="feature-entry">
+          <span class="feature-num">10</span>
+          <div>
+            <h3>Cetak PDF rapi dan Backup .zip</h3>
+            <p>Setiap kartu punya tombol <strong>Cetak</strong> dengan tata letak kertas bersih, serta tombol <strong>Backup .zip</strong> untuk mengunduh semua catatan dan gambar sekaligus.</p>
+          </div>
+        </div>
+        <div class="feature-entry">
+          <span class="feature-num">11</span>
+          <div>
+            <h3>Single-instance dan System Tray</h3>
+            <p>Berjalan tenang di pojok kanan bawah Windows. Jika <code>START.exe</code> diklik dua kali lagi saat sudah aktif, browser langsung membuka server yang berjalan.</p>
+          </div>
+        </div>
+        <div class="feature-entry">
+          <span class="feature-num">12</span>
+          <div>
+            <h3>Sumber terbuka dan mudah diubah</h3>
+            <p>Seluruh source code C# dan HTML tersedia di folder <code>Source/</code> lengkap dengan <code>build.bat</code> memakai compiler bawaan Windows tanpa Visual Studio.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker">CARA MULAI</p>
+        <h2>Siap dipakai dalam hitungan detik.</h2>
+      </div>
+      <div class="start-strip">
+        <div class="start-step">
+          <div class="start-step-label">LANGKAH 01</div>
+          <h3>Unduh START.exe</h3>
+          <p>Hanya satu berkas berukuran 199 KB. Tidak perlu memasang Node.js, Python, atau installer apa pun.</p>
+        </div>
+        <div class="start-step">
+          <div class="start-step-label">LANGKAH 02</div>
+          <h3>Taruh di folder pilihan</h3>
+          <p>Letakkan di folder dokumenmu, folder proyek, atau folder sinkronisasi seperti Google Drive / OneDrive.</p>
+        </div>
+        <div class="start-step">
+          <div class="start-step-label">LANGKAH 03</div>
+          <h3>Klik dua kali untuk mulai</h3>
+          <p>Folder <code>Catatan/</code> beserta panduan dan <code>AGENTS.md</code> langsung dibuat otomatis, lalu browser terbuka.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker">PERTANYAAN UMUM</p>
+        <h2>Hal yang sering ditanyakan sebelum mengunduh.</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Apakah catatan saya dikirim ke internet atau server lain?</summary>
+          <p>Tidak sama sekali. <code>START.exe</code> hanya mendengarkan koneksi lokal di <code>127.0.0.1</code> (komputermu sendiri) dan menyimpan seluruh data di folder <code>Catatan/</code>. Aplikasi bekerja 100% tanpa internet.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Kenapa Windows SmartScreen kadang memberi peringatan saat pertama kali dibuka?</summary>
+          <p>Karena <code>START.exe</code> adalah aplikasi mandiri open-source yang belum ditandatangani dengan sertifikat berbayar. Kamu bisa klik <strong>More info</strong> lalu <strong>Run anyway</strong>, atau kalau ingin memverifikasi sendiri, baca kode sumbernya di folder <code>Source/</code> dan bangun ulang <code>START.exe</code> lewat <code>build.bat</code> di komputermu.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Bagaimana cara mengolah catatan saya memakai agen AI?</summary>
+          <p>Buka folder <code>Catatan/</code> menggunakan agen AI pilihanmu (seperti Claude Code, Codex, Cursor, atau Antigravity). Agen akan otomatis membaca <code>Catatan/AGENTS.md</code> sehingga tahu persis aturan YAML frontmatter, tautan <code>[[...]]</code>, folder gambar <code>assets/</code>, dan tempat sampah <code>.trash/</code>.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Bagaimana cara memindahkan catatan ke komputer lain?</summary>
+          <p>Cukup salin <code>START.exe</code> beserta folder <code>Catatan/</code> ke komputer baru (atau klik <strong>Backup .zip</strong> di aplikasi). Tidak ada pengaturan registry atau file tersembunyi di luar folder tersebut.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="container">
+      <div class="cta-box">
+        <div class="cta-copy">
+          <h2>Mulai bangun pustaka catatanmu hari ini.</h2>
+          <p>Cukup satu berkas <strong>START.exe</strong> (199 KB) untuk Windows. Gratis, offline, dan semua catatan tetap menjadi file Markdown milikmu selamanya.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" href="./START.exe" download="START.exe">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3v12"/>
+              <path d="m7 10 5 5 5-5"/>
+              <path d="M5 20h14"/>
+            </svg>
+            Download START.exe
+          </a>
+          <a class="btn btn-secondary btn-lg" href="https://github.com/mzaini30/aplikasi-catatan" target="_blank" rel="noopener noreferrer">
+            Repositori GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>Pustaka Catatan. Berjalan lokal di Windows dari satu berkas <code>START.exe</code>.</div>
+    <div class="support-inline">
+      <span>Dukung developer (GoPay / DANA):</span>
+      <code>0815-4514-3654</code>
+      <button type="button" class="copy-btn" id="copySupportBtn">Salin</button>
+    </div>
+    <div class="footer-links">
+      <a href="./START.exe" download="START.exe">Download</a>
+      <a href="https://github.com/mzaini30/aplikasi-catatan/tree/main/Source" target="_blank" rel="noopener noreferrer">Source Code</a>
+      <a href="https://github.com/mzaini30/aplikasi-catatan" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* Theme Switch */
+  var themeBtn = document.getElementById('themeBtn');
+  var savedTheme = localStorage.getItem('pustaka_lp_theme') || 'light';
+  function applyTheme(t) {
+    var mode = t === 'dark' ? 'dark' : 'light';
+    document.documentElement.setAttribute('data-theme', mode);
+    localStorage.setItem('pustaka_lp_theme', mode);
+    themeBtn.textContent = mode === 'dark' ? 'Terang' : 'Gelap';
+  }
+  applyTheme(savedTheme);
+  themeBtn.addEventListener('click', function () {
+    var current = document.documentElement.getAttribute('data-theme');
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  });
+
+  /* Interactive Mini-App Preview */
+  var demoNotes = {
+    welcome: {
+      title: 'Selamat Datang',
+      filename: 'Selamat Datang.md',
+      words: '64 kata · ~1 mnt',
+      tags: ['panduan', 'mulai'],
+      paragraphs: [
+        'Semua catatan tersimpan sebagai berkas Markdown biasa di folder <code>Catatan/</code>. Kamu bisa menautkan gagasan dengan <button type="button" class="demo-wikilink" data-go="links">Cara Menghubungkan</button> atau mengelola pekerjaan di <button type="button" class="demo-wikilink" data-go="ideas">Daftar Ide</button>.',
+        'Tekan <code>Ctrl+P</code> untuk Command Palette, <code>Alt+D</code> untuk Catatan Harian, atau tempel screenshot lewat <code>Ctrl+V</code>.'
+      ],
+      tasks: [
+        { text: 'Unduh START.exe (199 KB, tanpa instalasi)', done: true },
+        { text: 'Coba klik tautan wiki di atas untuk berpindah kartu', done: false },
+        { text: 'Buka folder Catatan/ di agen AI dengan AGENTS.md', done: false }
+      ],
+      backlinks: ['links', 'ideas']
+    },
+    links: {
+      title: 'Cara Menghubungkan',
+      filename: 'Cara Menghubungkan.md',
+      words: '52 kata · ~1 mnt',
+      tags: ['panduan', 'sintaks'],
+      paragraphs: [
+        'Tulis <code>[[Nama Catatan]]</code> untuk menghubungkan ide, misalnya kembali ke <button type="button" class="demo-wikilink" data-go="welcome">Selamat Datang</button> atau buka <button type="button" class="demo-wikilink" data-go="ideas">Daftar Ide</button>.',
+        'Tulis <code>{{Daftar Ide}}</code> pada baris tersendiri untuk menyisipkan isi catatan lain secara langsung (transklusi). Jika judul diganti, semua tautan ikut diperbarui otomatis.'
+      ],
+      tasks: [],
+      backlinks: ['welcome']
+    },
+    ideas: {
+      title: 'Daftar Ide',
+      filename: 'Daftar Ide.md',
+      words: '46 kata · ~1 mnt',
+      tags: ['ide', 'tugas'],
+      paragraphs: [
+        'Daftar tugas bisa dicentang langsung di mode baca tanpa perlu masuk ke mode edit. Kembali ke <button type="button" class="demo-wikilink" data-go="welcome">Selamat Datang</button>.'
+      ],
+      tasks: [
+        { text: 'Rapikan catatan mingguan pakai template #template', done: true },
+        { text: 'Cek Peta Hubungan antar catatan', done: false },
+        { text: 'Unduh Backup .zip setiap akhir pekan', done: false }
+      ],
+      backlinks: ['welcome', 'links']
+    }
+  };
+
+  var demoState = { tab: 'note', noteKey: 'welcome' };
+  var demoBody = document.getElementById('demoBody');
+  var demoHint = document.getElementById('demoHint');
+  var demoTabs = document.querySelectorAll('.demo-tab');
+
+  function renderDemo() {
+    demoTabs.forEach(function (btn) {
+      var active = btn.getAttribute('data-demo-tab') === demoState.tab;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    if (demoState.tab === 'note') {
+      var n = demoNotes[demoState.noteKey];
+      var html =
+        '<h2 class="demo-card-title">' + n.title + '</h2>' +
+        '<div class="demo-card-meta"><span>' + n.words + '</span><span>' + n.filename + '</span></div>' +
+        '<div class="demo-tags">' + n.tags.map(function (t) { return '<span class="demo-tag">#' + t + '</span>'; }).join('') + '</div>' +
+        '<div class="demo-prose">' + n.paragraphs.map(function (p) { return '<p>' + p + '</p>'; }).join('');
+
+      if (n.tasks.length > 0) {
+        html += '<ul class="demo-tasks">' + n.tasks.map(function (task, idx) {
+          return '<li><label><input type="checkbox" data-task-idx="' + idx + '"' + (task.done ? ' checked' : '') + '>' +
+            '<span class="' + (task.done ? 'is-done' : '') + '">' + task.text + '</span></label></li>';
+        }).join('') + '</ul>';
+      }
+
+      html += '</div><div class="demo-backlinks"><span>Dirujuk oleh:</span>' +
+        n.backlinks.map(function (k) {
+          return '<button type="button" class="demo-wikilink" data-go="' + k + '">' + demoNotes[k].title + '</button>';
+        }).join('<span>·</span>') + '</div>';
+
+      demoBody.innerHTML = html;
+      demoHint.textContent = 'Pratinjau interaktif: klik tautan terakota untuk berpindah catatan, atau centang daftar tugas.';
+
+      demoBody.querySelectorAll('[data-go]').forEach(function (linkBtn) {
+        linkBtn.addEventListener('click', function () {
+          demoState.noteKey = linkBtn.getAttribute('data-go');
+          renderDemo();
+        });
+      });
+
+      demoBody.querySelectorAll('input[data-task-idx]').forEach(function (cb) {
+        cb.addEventListener('change', function () {
+          var idx = Number(cb.getAttribute('data-task-idx'));
+          n.tasks[idx].done = cb.checked;
+          renderDemo();
+        });
+      });
+      return;
+    }
+
+    if (demoState.tab === 'graph') {
+      var activeKey = demoState.noteKey;
+      var nodeCol = function (k) { return k === activeKey ? 'var(--accent)' : 'var(--graph-node)'; };
+      demoBody.innerHTML =
+        '<div class="demo-graph-wrap">' +
+          '<svg class="demo-graph-svg" viewBox="0 0 420 260" role="img" aria-label="Peta hubungan antar catatan">' +
+            '<line x1="210" y1="78" x2="110" y2="188" stroke="var(--graph-edge)" stroke-width="2"/>' +
+            '<line x1="210" y1="78" x2="312" y2="188" stroke="var(--graph-edge)" stroke-width="2"/>' +
+            '<line x1="110" y1="188" x2="312" y2="188" stroke="var(--graph-edge)" stroke-width="1.6" stroke-dasharray="5 4"/>' +
+            '<g class="demo-graph-node" data-node="welcome" tabindex="0" role="button">' +
+              '<circle cx="210" cy="78" r="15" fill="' + nodeCol('welcome') + '"/>' +
+              '<text x="210" y="50" text-anchor="middle">Selamat Datang</text>' +
+            '</g>' +
+            '<g class="demo-graph-node" data-node="links" tabindex="0" role="button">' +
+              '<circle cx="110" cy="188" r="12" fill="' + nodeCol('links') + '"/>' +
+              '<text x="110" y="218" text-anchor="middle">Cara Menghubungkan</text>' +
+            '</g>' +
+            '<g class="demo-graph-node" data-node="ideas" tabindex="0" role="button">' +
+              '<circle cx="312" cy="188" r="12" fill="' + nodeCol('ideas') + '"/>' +
+              '<text x="312" y="218" text-anchor="middle">Daftar Ide</text>' +
+            '</g>' +
+          '</svg>' +
+        '</div>';
+      demoHint.textContent = 'Klik titik mana saja pada peta untuk langsung membuka catatannya.';
+
+      demoBody.querySelectorAll('[data-node]').forEach(function (g) {
+        var openNode = function () {
+          demoState.noteKey = g.getAttribute('data-node');
+          demoState.tab = 'note';
+          renderDemo();
+        };
+        g.addEventListener('click', openNode);
+        g.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            openNode();
+          }
+        });
+      });
+      return;
+    }
+
+    demoBody.innerHTML =
+      '<pre class="demo-code-preview"># Panduan Agen AI (Catatan/AGENTS.md)\n\n' +
+      '## Struktur Folder\n' +
+      '- Catatan/*.md    : Catatan aktif (UTF-8 tanpa BOM)\n' +
+      '- Catatan/assets/ : Gambar lokal\n' +
+      '- Catatan/.trash/ : Tempat sampah (pulihkan kapan saja)\n\n' +
+      '## Frontmatter Wajib\n' +
+      '---\n' +
+      'id: rencana-proyek\n' +
+      'title: Rencana Proyek\n' +
+      'tags: proyek, tugas\n' +
+      'created: 2026-12-09T06:30:00+08:00\n' +
+      'modified: 2026-12-09T06:30:00+08:00\n' +
+      'pinned: false\n' +
+      '---</pre>';
+    demoHint.textContent = 'Dibuat otomatis di dalam Catatan/AGENTS.md agar agen AI paham format catatanmu.';
+  }
+
+  demoTabs.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      demoState.tab = btn.getAttribute('data-demo-tab');
+      renderDemo();
+    });
+  });
+
+  renderDemo();
+
+  /* Copy Support Number */
+  var copyBtn = document.getElementById('copySupportBtn');
+  copyBtn.addEventListener('click', function () {
+    var num = '081545143654';
+    var markCopied = function () {
+      copyBtn.textContent = 'Disalin';
+      setTimeout(function () { copyBtn.textContent = 'Salin'; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(num).then(markCopied).catch(function () {
+        markCopied();
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = num;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      ta.remove();
+      markCopied();
+    }
+  });
+})();
+</script>
+</body>
+</html>

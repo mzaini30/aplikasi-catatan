@@ -238,6 +238,7 @@ namespace PustakaCatatan
         {
             ".png", ".jpg", ".jpeg", ".gif", ".webp", ".bmp", ".svg"
         };
+        private const string AgentsGuideFilename = "AGENTS.md";
 
         private static string NotesDir;
         private static string TrashDir;
@@ -623,16 +624,81 @@ namespace PustakaCatatan
             }
         }
 
+        private static bool IsIgnoredMarkdownFile(string filePath)
+        {
+            return string.Equals(Path.GetFileName(filePath), AgentsGuideFilename, StringComparison.OrdinalIgnoreCase);
+        }
+
+        private static void EnsureAgentsGuideUnlocked()
+        {
+            Directory.CreateDirectory(NotesDir);
+            string agentsPath = Path.Combine(NotesDir, AgentsGuideFilename);
+            if (File.Exists(agentsPath))
+            {
+                return;
+            }
+
+            string guide =
+                "# Panduan Agen AI untuk Folder Catatan (Pustaka Catatan)\n\n" +
+                "Folder ini adalah ruang penyimpanan utama aplikasi **Pustaka Catatan** (`START.exe`), sebuah aplikasi catatan lokal bergaya wiki (mirip TiddlyWiki). Ikuti aturan di bawah ini saat membaca, membuat, mengubah, atau merapikan catatan milik pengguna.\n\n" +
+                "## 1. Struktur Folder\n\n" +
+                "- `Catatan/*.md` : Berkas catatan aktif milik pengguna (UTF-8 tanpa BOM, akhiran baris LF `\\n`).\n" +
+                "- `Catatan/AGENTS.md` : Berkas panduan ini. **Diabaikan** oleh aplikasi dan tidak muncul sebagai kartu catatan.\n" +
+                "- `Catatan/assets/` : Berkas gambar lokal (`.png`, `.jpg`, `.jpeg`, `.gif`, `.webp`, `.bmp`, `.svg`) yang dirujuk dari catatan.\n" +
+                "- `Catatan/.trash/` : Tempat sampah untuk catatan yang dihapus. **Jangan** perlakukan berkas di `.trash/` sebagai catatan aktif kecuali pengguna meminta memulihkannya.\n\n" +
+                "## 2. Format YAML Frontmatter (Wajib Dijaga)\n\n" +
+                "Setiap berkas catatan menggunakan frontmatter berikut di bagian paling atas:\n\n" +
+                "```markdown\n" +
+                "---\n" +
+                "id: slug-unik-huruf-kecil\n" +
+                "title: Judul Catatan\n" +
+                "tags: tag1, tag2\n" +
+                "created: 2026-12-09T06:30:00+08:00\n" +
+                "modified: 2026-12-09T06:30:00+08:00\n" +
+                "pinned: false\n" +
+                "---\n\n" +
+                "Isi catatan dalam format Markdown...\n" +
+                "```\n\n" +
+                "Aturan field:\n" +
+                "- `id`: unik di seluruh folder (huruf kecil, angka, tanda `-`, maks 48 karakter). **Jangan mengubah `id`** catatan yang sudah ada.\n" +
+                "- `title`: judul yang tampil di aplikasi dan menjadi target `[[wiki-link]]`.\n" +
+                "- `tags`: daftar tag dipisah koma (tanpa awalan `#`), misalnya `tags: proyek, ide`. Kosongkan (`tags: `) jika belum ada tag.\n" +
+                "- `created` & `modified`: format ISO-8601 dengan zona waktu lokal (`yyyy-MM-ddTHH:mm:sszzz`). Perbarui `modified` setiap kali mengubah isi catatan.\n" +
+                "- `pinned`: `true` atau `false`.\n\n" +
+                "## 3. Penamaan Berkas\n\n" +
+                "- Nama berkas `.md` sebaiknya mengikuti `title` (misalnya `Rencana Proyek.md`), hindari karakter terlarang Windows (`\\ / : * ? \" < > |`) dan nama terlarang (`CON`, `PRN`, `AUX`, `NUL`, `COM1`–`COM9`, `LPT1`–`LPT9`).\n" +
+                "- Jangan membuat catatan bernama `AGENTS.md`.\n" +
+                "- Simpan semua catatan dalam encoding **UTF-8 tanpa BOM**.\n\n" +
+                "## 4. Sintaks Khusus Pustaka Catatan\n\n" +
+                "- **Wiki-link**: `[[Judul Catatan]]` atau dengan label tampilan `[[Judul Catatan|teks tautan]]`. Pencocokan judul bersifat tidak peka huruf besar/kecil (*case-insensitive*).\n" +
+                "- **Transklusi (Sisipan Isi)**: tulis `{{Judul Catatan}}` pada satu baris tersendiri untuk menampilkan isi catatan lain di dalam catatan ini.\n" +
+                "- **Mengganti Judul**: jika kamu mengubah `title` sebuah catatan, perbarui juga semua rujukan `[[Judul Lama]]`, `[[Judul Lama|...]]`, dan `{{Judul Lama}}` di berkas `.md` lain (kecuali di dalam blok kode ```` ``` ````).\n" +
+                "- **Gambar Lokal**: simpan berkas gambar di `Catatan/assets/` lalu rujuk dengan `![deskripsi](/assets/nama-file.png)` (atau `![deskripsi](assets/nama-file.png)`).\n" +
+                "- **Daftar Tugas (Checklist)**: gunakan `- [ ] tugas` dan `- [x] selesai` agar bisa dicentang langsung di aplikasi.\n" +
+                "- **Daftar Isi Otomatis (TOC)**: gunakan heading `#`, `##`, atau `###` secara terstruktur; catatan dengan 2+ heading otomatis menampilkan Daftar Isi.\n" +
+                "- **Highlight & Coret**: `==sorotan==` dan `~~coret~~` didukung.\n\n" +
+                "## 5. Konvensi Fitur Khusus\n\n" +
+                "- **Catatan Harian**: berjudul `YYYY-MM-DD` (contoh `2026-12-09`) dengan tag `harian`.\n" +
+                "- **Template**: catatan yang diberi tag `template` otomatis muncul di menu Template aplikasi dan mendukung placeholder `{{tanggal}}` serta `{{waktu}}`. Jika ada catatan bertag `template` berjudul `Harian`, aplikasi memakainya sebagai template default Catatan Harian.\n\n" +
+                "## 6. Keamanan & Sinkronisasi\n\n" +
+                "- **Hapus Aman**: bila pengguna meminta menghapus catatan, pindahkan berkas `.md` ke `Catatan/.trash/` alih-alih menghapus permanen, kecuali pengguna secara eksplisit meminta hapus permanen.\n" +
+                "- **Sinkronisasi Otomatis**: `START.exe` mendeteksi perubahan berkas `.md` di folder ini secara otomatis dalam beberapa detik, sehingga editanmu akan langsung muncul di browser pengguna.\n";
+
+            File.WriteAllText(agentsPath, guide, Utf8NoBom);
+        }
+
         private static void EnsureNotesFolderAndSeed()
         {
             lock (StoreLock)
             {
-                if (Directory.Exists(NotesDir))
+                bool existed = Directory.Exists(NotesDir);
+                Directory.CreateDirectory(NotesDir);
+                EnsureAgentsGuideUnlocked();
+                if (existed)
                 {
                     return;
                 }
 
-                Directory.CreateDirectory(NotesDir);
                 string now = DateTime.Now.ToString("yyyy-MM-ddTHH:mm:sszzz");
 
                 NoteModel welcome = new NoteModel();
@@ -693,11 +759,16 @@ namespace PustakaCatatan
             Directory.CreateDirectory(NotesDir);
             string[] files = Directory.GetFiles(NotesDir, "*.md", SearchOption.TopDirectoryOnly);
             Array.Sort(files, StringComparer.OrdinalIgnoreCase);
-            noteCount = files.Length;
+            noteCount = 0;
 
             StringBuilder sb = new StringBuilder();
             for (int i = 0; i < files.Length; i++)
             {
+                if (IsIgnoredMarkdownFile(files[i]))
+                {
+                    continue;
+                }
+                noteCount++;
                 try
                 {
                     FileInfo fi = new FileInfo(files[i]);
@@ -740,6 +811,10 @@ namespace PustakaCatatan
 
             foreach (string file in files)
             {
+                if (IsIgnoredMarkdownFile(file))
+                {
+                    continue;
+                }
                 try
                 {
                     NoteModel note = ParseMarkdownFile(file);
@@ -1057,16 +1132,19 @@ namespace PustakaCatatan
 
             while (true)
             {
-                if (!string.IsNullOrEmpty(currentFilename) &&
-                    string.Equals(candidate, currentFilename, StringComparison.OrdinalIgnoreCase))
+                if (!string.Equals(candidate, AgentsGuideFilename, StringComparison.OrdinalIgnoreCase))
                 {
-                    return candidate;
-                }
+                    if (!string.IsNullOrEmpty(currentFilename) &&
+                        string.Equals(candidate, currentFilename, StringComparison.OrdinalIgnoreCase))
+                    {
+                        return candidate;
+                    }
 
-                string fullPath = Path.Combine(NotesDir, candidate);
-                if (!File.Exists(fullPath))
-                {
-                    return candidate;
+                    string fullPath = Path.Combine(NotesDir, candidate);
+                    if (!File.Exists(fullPath))
+                    {
+                        return candidate;
+                    }
                 }
 
                 candidate = baseName + " (" + counter + ").md";
