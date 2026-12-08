@@ -57,6 +57,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 72px;
 }
 
 body {
@@ -67,7 +68,7 @@ body {
   font-size: 16px;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 a {
@@ -492,11 +493,11 @@ button {
 .section {
   padding: 72px 0;
   border-bottom: 1px solid var(--border);
-  scroll-margin-top: 76px;
+  scroll-margin-top: 72px;
 }
 
 #agen-ai {
-  scroll-margin-top: 88px;
+  scroll-margin-top: 104px;
 }
 
 .section-head {
