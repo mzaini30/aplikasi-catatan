@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pustaka Catatan - Aplikasi Catatan Wiki Lokal dalam Satu File START.exe</title>
-<meta name="description" content="Aplikasi catatan lokal bergaya wiki untuk Windows. Cukup unduh satu berkas START.exe (199 KB), semua catatan tersimpan sebagai Markdown di folder Catatan lengkap dengan AGENTS.md untuk agen AI.">
+<meta name="description" content="Aplikasi catatan lokal bergaya wiki untuk Windows. Cukup unduh satu berkas START.exe (204 KB), semua catatan tersimpan sebagai Markdown di folder Catatan lengkap dengan AGENTS.md untuk agen AI.">
 <style>
 :root,
 [data-theme="light"] {
@@ -724,6 +724,79 @@ button {
   color: var(--text-muted);
 }
 
+/* Comparison Table (vs Obsidian) */
+.compare-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14.5px;
+  text-align: left;
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.compare-table tr:last-child td {
+  border-bottom: none;
+}
+
+.compare-table thead th {
+  background: var(--surface-2);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  border-bottom: 1px solid var(--border-strong);
+}
+
+.compare-table th.col-ours,
+.compare-table td.col-ours {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.compare-table thead th.col-ours {
+  color: var(--accent-soft-text);
+}
+
+.compare-table td.col-aspect {
+  font-weight: 600;
+  width: 24%;
+}
+
+.compare-table td.col-ours {
+  width: 40%;
+}
+
+.compare-table td.col-other {
+  width: 36%;
+  color: var(--text-muted);
+}
+
+.compare-table code {
+  font-family: 'Cascadia Mono', Consolas, monospace;
+  font-size: 12.5px;
+  background: var(--code-bg);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.compare-note {
+  margin: 16px 0 0;
+  font-size: 13.5px;
+  color: var(--text-muted);
+}
+
 /* FAQ */
 .faq-list {
   display: flex;
@@ -916,6 +989,58 @@ button {
   }
 }
 
+@media (max-width: 720px) {
+  .compare-table thead {
+    display: none;
+  }
+
+  .compare-table,
+  .compare-table tbody,
+  .compare-table tr,
+  .compare-table td {
+    display: block;
+    width: 100% !important;
+  }
+
+  .compare-table tr {
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  .compare-table tr:last-child {
+    border-bottom: none;
+  }
+
+  .compare-table td {
+    padding: 10px 14px;
+    border-bottom: none;
+  }
+
+  .compare-table td.col-aspect {
+    background: var(--surface-2);
+    font-size: 14px;
+    padding-top: 12px;
+    padding-bottom: 8px;
+  }
+
+  .compare-table td.col-ours::before {
+    content: "Pustaka Catatan";
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent-soft-text);
+    margin-bottom: 3px;
+  }
+
+  .compare-table td.col-other::before {
+    content: "Obsidian";
+    display: block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-bottom: 3px;
+  }
+}
+
 @media (max-width: 520px) {
   .container {
     padding: 0 16px;
@@ -966,6 +1091,7 @@ button {
       <a href="#keunggulan">Keunggulan</a>
       <a href="#agen-ai">Ramah Agen AI</a>
       <a href="#fitur">Semua Fitur</a>
+      <a href="#perbandingan">vs Obsidian</a>
       <a href="#faq">FAQ</a>
     </nav>
 
@@ -980,7 +1106,7 @@ button {
   <section class="hero">
     <div class="container hero-grid">
       <div>
-        <span class="eyebrow">Satu berkas Windows · 199 KB · 100% lokal</span>
+        <span class="eyebrow">Satu berkas Windows · 204 KB · 100% lokal</span>
         <h1>Satu file, ribuan catatan yang saling terhubung.</h1>
         <p class="hero-lead">
           Pustaka Catatan adalah aplikasi catatan bergaya wiki untuk Windows. Cukup unduh satu berkas <strong>START.exe</strong>, jalankan tanpa instalasi, dan semua catatanmu tersimpan rapi sebagai berkas Markdown biasa di folder <strong>Catatan/</strong>.
@@ -1001,7 +1127,7 @@ button {
         </div>
 
         <ul class="hero-facts">
-          <li><span class="fact-dot"></span>Cukup 1 file (199 KB)</li>
+          <li><span class="fact-dot"></span>Cukup 1 file (204 KB)</li>
           <li><span class="fact-dot"></span>Tanpa instalasi dan tanpa akun</li>
           <li><span class="fact-dot"></span>Format Markdown (.md) terbuka</li>
           <li><span class="fact-dot"></span>Otomatis membuat AGENTS.md untuk agen AI</li>
@@ -1050,7 +1176,7 @@ button {
               <span>Portabel 100%</span>
             </div>
             <ul class="tree-list">
-              <li><span>START.exe</span><span class="tree-note">Aplikasi tunggal (199 KB)</span></li>
+              <li><span>START.exe</span><span class="tree-note">Aplikasi tunggal (204 KB)</span></li>
               <li><span>Catatan/AGENTS.md</span><span class="tree-note">Panduan otomatis untuk agen AI</span></li>
               <li><span>Catatan/Selamat Datang.md</span><span class="tree-note">Catatan Markdown + YAML</span></li>
               <li><span>Catatan/2026-12-09.md</span><span class="tree-note">Catatan Harian (Alt+D)</span></li>
@@ -1243,7 +1369,7 @@ Aturan utama:
         <div class="start-step">
           <div class="start-step-label">LANGKAH 01</div>
           <h3>Unduh START.exe</h3>
-          <p>Hanya satu berkas berukuran 199 KB. Tidak perlu memasang Node.js, Python, atau installer apa pun.</p>
+          <p>Hanya satu berkas berukuran 204 KB. Tidak perlu memasang Node.js, Python, atau installer apa pun.</p>
         </div>
         <div class="start-step">
           <div class="start-step-label">LANGKAH 02</div>
@@ -1256,6 +1382,66 @@ Aturan utama:
           <p>Folder <code>Catatan/</code> beserta panduan dan <code>AGENTS.md</code> langsung dibuat otomatis, lalu browser terbuka.</p>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section" id="perbandingan">
+    <div class="container">
+      <div class="section-head">
+        <p class="section-kicker">PERBANDINGAN</p>
+        <h2>Keunggulan Pustaka Catatan dibandingkan Obsidian.</h2>
+        <p>Keduanya sama-sama menyimpan catatan dalam format Markdown lokal yang aman. Namun Pustaka Catatan dirancang untuk kamu yang ingin jauh lebih ringan, portabel dalam satu berkas, siap pakai tanpa repot plugin, dan langsung terhubung dengan agen AI.</p>
+      </div>
+
+      <div class="compare-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Aspek</th>
+              <th class="col-ours">Pustaka Catatan (START.exe)</th>
+              <th>Obsidian</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-aspect">Ukuran dan instalasi</td>
+              <td class="col-ours">Cukup 1 berkas <code>START.exe</code> (~204 KB), langsung jalan tanpa instalasi apa pun.</td>
+              <td class="col-other">Perlu installer aplikasi desktop berbasis Electron (ratusan MB setelah terpasang).</td>
+            </tr>
+            <tr>
+              <td class="col-aspect">Portabilitas penuh</td>
+              <td class="col-ours">Bisa ditaruh di flashdisk, Google Drive, atau komputer kantor tanpa hak admin.</td>
+              <td class="col-other">Harus dipasang terlebih dahulu di setiap komputer yang ingin dipakai.</td>
+            </tr>
+            <tr>
+              <td class="col-aspect">Integrasi agen AI</td>
+              <td class="col-ours">Otomatis membuat <code>Catatan/AGENTS.md</code> (tersembunyi dari daftar catatan) plus tombol <strong>Salin Prompt AI</strong> untuk Terminal di folder proyek lain.</td>
+              <td class="col-other">Aturan folder dan prompt rujukan untuk agen AI perlu disiapkan serta diperbarui manual.</td>
+            </tr>
+            <tr>
+              <td class="col-aspect">Siap pakai tanpa plugin</td>
+              <td class="col-ours">Peta hubungan, transklusi <code>{{...}}</code>, catatan harian, template, daftar isi otomatis, tempel gambar, tempat sampah, cetak PDF, dan backup <code>.zip</code> langsung aktif bawaan.</td>
+              <td class="col-other">Sebagian kebutuhan (misalnya backup <code>.zip</code> otomatis atau penyesuaian alur kerja) sering memerlukan plugin komunitas.</td>
+            </tr>
+            <tr>
+              <td class="col-aspect">Konsumsi memori</td>
+              <td class="col-ours">Berjalan di tab browser yang sudah kamu buka, tanpa menyalakan runtime Electron terpisah.</td>
+              <td class="col-other">Menjalankan proses aplikasi Electron tersendiri di luar browser.</td>
+            </tr>
+            <tr>
+              <td class="col-aspect">Gaya membaca catatan</td>
+              <td class="col-ours">Mendukung aliran banyak kartu (<em>Story River</em>) bergaya TiddlyWiki sekaligus mode fokus tunggal.</td>
+              <td class="col-other">Menggunakan sistem tab dan jendela split pane.</td>
+            </tr>
+            <tr>
+              <td class="col-aspect">Kode sumber dan kustomisasi</td>
+              <td class="col-ours">100% open-source di folder <code>Source/</code> (C# + satu berkas HTML), bisa kamu ubah dan build ulang dengan <code>build.bat</code> bawaan Windows.</td>
+              <td class="col-other">Closed-source (kode inti aplikasi tidak terbuka untuk dimodifikasi langsung).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="compare-note">Karena keduanya memakai berkas <code>.md</code> biasa dengan sintaks <code>[[wiki-link]]</code>, kamu bahkan bisa membuka folder <code>Catatan/</code> yang sama di Obsidian kapan saja tanpa kehilangan data.</p>
     </div>
   </section>
 
@@ -1295,7 +1481,7 @@ Aturan utama:
       <div class="cta-box">
         <div class="cta-copy">
           <h2>Mulai bangun pustaka catatanmu hari ini.</h2>
-          <p>Cukup satu berkas <strong>START.exe</strong> (199 KB) untuk Windows. Gratis, offline, dan semua catatan tetap menjadi file Markdown milikmu selamanya.</p>
+          <p>Cukup satu berkas <strong>START.exe</strong> (204 KB) untuk Windows. Gratis, offline, dan semua catatan tetap menjadi file Markdown milikmu selamanya.</p>
         </div>
         <div class="cta-actions">
           <a class="btn btn-primary btn-lg" href="./START.exe" download="START.exe">
@@ -1362,7 +1548,7 @@ Aturan utama:
         'Tekan <code>Ctrl+P</code> untuk Command Palette, <code>Alt+D</code> untuk Catatan Harian, atau tempel screenshot lewat <code>Ctrl+V</code>.'
       ],
       tasks: [
-        { text: 'Unduh START.exe (199 KB, tanpa instalasi)', done: true },
+        { text: 'Unduh START.exe (204 KB, tanpa instalasi)', done: true },
         { text: 'Coba klik tautan wiki di atas untuk berpindah kartu', done: false },
         { text: 'Buka folder Catatan/ di agen AI dengan AGENTS.md', done: false }
       ],
